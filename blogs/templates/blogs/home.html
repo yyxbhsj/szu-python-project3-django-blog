@@ -1,0 +1,290 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Orbital Notebook · a personal field log by {{ author.name }}{% endblock %}
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__stars" aria-hidden="true"></div>
+  <div class="shell hero__inner">
+    <div class="hero__copy">
+      <p class="eyebrow eyebrow--light">
+        <span class="eyebrow__spark" aria-hidden="true">✦</span>
+        A personal transmission · Issue 001
+      </p>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__hi">Hi, I’m</span>
+        <span class="hero__name">{{ author.name }}<span class="hero__dot">.</span></span>
+      </h1>
+      <p class="hero__lede">{{ author.intro }}</p>
+      <div class="hero__actions">
+        <a class="btn btn--sun btn--lg" href="#dispatches">Read the dispatches <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--outline btn--lg" href="#about">Meet the author</a>
+      </div>
+      <dl class="hero__stats">
+        <div class="stat">
+          <dt>Dispatches</dt>
+          <dd>{{ post_count }} <span>on the record</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Signal</dt>
+          <dd>Public <span>read freely</span></dd>
+        </div>
+        <div class="stat">
+          <dt>Beamed from</dt>
+          <dd>{{ author.location }} <span>UTC+8</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="hero__art" aria-hidden="true">
+      <div class="orbit-scene">
+        <span class="orbit-scene__label orbit-scene__label--tl"><i></i>Live from the workbench</span>
+        <span class="orbit-scene__label orbit-scene__label--br">{{ author.coordinates }}</span>
+
+        <svg class="orbit-scene__svg" viewBox="0 0 620 640" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <defs>
+            <radialGradient id="artHalo" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ff8a4c" stop-opacity=".42"/>
+              <stop offset="55%" stop-color="#ff6b35" stop-opacity=".1"/>
+              <stop offset="100%" stop-color="#ff6b35" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="artSun" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe08a"/>
+              <stop offset="38%" stop-color="#ffb347"/>
+              <stop offset="100%" stop-color="#ff5e3a"/>
+            </linearGradient>
+            <linearGradient id="artSunShade" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#d93a1b" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#7a1c2c" stop-opacity=".55"/>
+            </linearGradient>
+            <clipPath id="artSunClip">
+              <circle cx="318" cy="304" r="190"/>
+            </clipPath>
+            <linearGradient id="artStripes" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#141229" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#141229" stop-opacity=".9"/>
+            </linearGradient>
+            <linearGradient id="artGlint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fff6df" stop-opacity=".55"/>
+              <stop offset="100%" stop-color="#fff6df" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="artMoon" cx="35%" cy="30%" r="80%">
+              <stop offset="0%" stop-color="#c7fff4"/>
+              <stop offset="55%" stop-color="#7fe3d4"/>
+              <stop offset="100%" stop-color="#2b9e99"/>
+            </radialGradient>
+          </defs>
+
+          <!-- atmosphere and coordinate rings -->
+          <circle cx="318" cy="304" r="302" fill="url(#artHalo)"/>
+          <circle cx="318" cy="304" r="256" stroke="#f6edda" stroke-opacity=".2" stroke-width="1.5" stroke-dasharray="2 10"/>
+          <g stroke="#f6edda" stroke-opacity=".55" stroke-width="1.6">
+            <path d="M318 22v24M318 562v24M36 304h24M576 304h24"/>
+          </g>
+          <g fill="#f6edda" opacity=".55" font-family="'Space Mono', monospace" font-size="11" letter-spacing="1.8">
+            <text x="318" y="14" text-anchor="middle">000°</text>
+            <text x="318" y="614" text-anchor="middle">180°</text>
+            <text x="612" y="308" text-anchor="end">090°</text>
+            <text x="24" y="308">270°</text>
+          </g>
+
+          <!-- little stars -->
+          <g fill="#f6edda">
+            <circle cx="100" cy="150" r="2.2" opacity=".8"/>
+            <circle cx="128" cy="248" r="1.4" opacity=".55"/>
+            <circle cx="68" cy="352" r="1.8" opacity=".7"/>
+            <circle cx="156" cy="510" r="2" opacity=".6"/>
+            <circle cx="538" cy="132" r="1.8" opacity=".8"/>
+            <circle cx="584" cy="228" r="2.3" opacity=".65"/>
+            <circle cx="556" cy="452" r="1.6" opacity=".55"/>
+            <circle cx="480" cy="560" r="2" opacity=".7"/>
+            <circle cx="228" cy="78" r="1.5" opacity=".6"/>
+          </g>
+          <g stroke="#ffce55" stroke-width="1.6" stroke-linecap="round" opacity=".9">
+            <path d="M140 112v16M132 120h16"/>
+            <path d="M506 196v12M500 202h12"/>
+            <path d="M96 446v12M90 452h12"/>
+            <path d="M548 522v14M541 529h14"/>
+          </g>
+
+          <!-- orbit tracks -->
+          <g transform="rotate(-21 318 304)">
+            <ellipse cx="318" cy="304" rx="300" ry="106" stroke="#ffce55" stroke-opacity=".78" stroke-width="1.8"/>
+            <ellipse cx="318" cy="304" rx="336" ry="132" stroke="#7fe3d4" stroke-opacity=".32" stroke-width="1.4" stroke-dasharray="3 9"/>
+          </g>
+
+          <!-- striped sun -->
+          <circle cx="318" cy="304" r="190" fill="url(#artSun)"/>
+          <g clip-path="url(#artSunClip)">
+            <circle cx="318" cy="304" r="190" fill="url(#artSunShade)" opacity=".55"/>
+            <rect x="110" y="316" width="416" height="9" fill="#141229" opacity=".85"/>
+            <rect x="110" y="341" width="416" height="12" fill="#141229" opacity=".85"/>
+            <rect x="110" y="370" width="416" height="15" fill="#141229" opacity=".87"/>
+            <rect x="110" y="404" width="416" height="19" fill="#141229" opacity=".88"/>
+            <rect x="110" y="444" width="416" height="24" fill="#141229" opacity=".9"/>
+            <rect x="110" y="492" width="416" height="100" fill="#141229" opacity=".92"/>
+          </g>
+          <circle cx="318" cy="304" r="190" stroke="#ffd989" stroke-opacity=".7" stroke-width="2"/>
+          <path d="M214 154c44-36 104-52 160-43-75 14-132 66-150 140-17-34-23-66-10-97Z" fill="url(#artGlint)" opacity=".42"/>
+
+          <!-- small moon / teal planet -->
+          <circle cx="500" cy="146" r="34" fill="url(#artMoon)"/>
+          <circle cx="500" cy="146" r="34" stroke="#f6edda" stroke-opacity=".45" stroke-width="1.4"/>
+          <g fill="#0f5a65" opacity=".65">
+            <circle cx="489" cy="138" r="5.2"/>
+            <circle cx="510" cy="156" r="7.4"/>
+            <circle cx="498" cy="126" r="2.4"/>
+          </g>
+          <path d="M468 135c9-12 23-19 38-19" fill="none" stroke="#f6edda" stroke-opacity=".55" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- satellite riding the yellow orbit -->
+          <g transform="translate(104 210) rotate(-24)">
+            <line x1="-58" y1="0" x2="58" y2="0" stroke="#f6edda" stroke-opacity=".55" stroke-width="1.4"/>
+            <rect x="-62" y="-14" width="44" height="28" rx="3" fill="#7fe3d4"/>
+            <rect x="18" y="-14" width="44" height="28" rx="3" fill="#7fe3d4"/>
+            <path d="M-62 0h44M-52 0v-14M-42 0v-14M-32 0v-14M-22 0v-14M18 0h44M28 0v-14M38 0v-14M48 0v-14M58 0v-14" stroke="#14313d" stroke-width="1.5" opacity=".55"/>
+            <rect x="-12" y="-17" width="24" height="34" rx="5" fill="#f6edda"/>
+            <rect x="-5" y="-8" width="10" height="7" rx="1.5" fill="#ff6b35"/>
+            <line x1="0" y1="-17" x2="0" y2="-27" stroke="#f6edda" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="0" cy="-30" r="3.2" fill="#ffce55"/>
+            <path d="M-8 17l-4 8h24l-4-8" fill="#f6edda" opacity=".85"/>
+          </g>
+
+          <!-- foreground dots / flare -->
+          <circle cx="212" cy="424" r="4" fill="#ffce55"/>
+          <circle cx="418" cy="192" r="3" fill="#f6edda" opacity=".8"/>
+          <path d="M434 402c14-7 30-7 44 0" stroke="#f6edda" stroke-width="2.4" stroke-linecap="round" opacity=".7"/>
+        </svg>
+
+        <svg class="orbit-badge" viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+          <defs>
+            <path id="orbitBadgePath" d="M70,70 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/>
+          </defs>
+          <circle cx="70" cy="70" r="67" fill="#141229" stroke="#f6edda" stroke-opacity=".28" stroke-width="1.2"/>
+          <text class="orbit-badge__text"><textPath href="#orbitBadgePath" startOffset="0">PUBLIC DISPATCHES ✦ OPEN FREQUENCY ✦</textPath></text>
+          <circle cx="70" cy="70" r="27" fill="#ffce55"/>
+          <path d="M70 52l5.4 12.6L88 70l-12.6 5.4L70 88l-5.4-12.6L52 70l12.6-5.4Z" fill="#141229"/>
+        </svg>
+
+        <span class="orbit-scene__pill"><i></i> Public signal · no login needed</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero__band" aria-hidden="true">
+    <div class="shell hero__band-inner">
+      <span>Python notes</span><i>✦</i><span>Small web experiments</span><i>✦</i><span>Campus, slowly observed</span><i>✦</i><span>Near-future field notes</span>
+    </div>
+  </div>
+</section>
+
+<section class="dispatches" id="dispatches" aria-labelledby="dispatches-title">
+  <div class="dispatches__halftone" aria-hidden="true"></div>
+  <div class="shell dispatches__inner">
+    <header class="section-head" data-reveal="up">
+      <div class="section-head__main">
+        <p class="eyebrow eyebrow--dark"><span class="eyebrow__num">01</span> From the log</p>
+        <h2 class="section-title" id="dispatches-title">Latest <em>transmissions</em><span class="section-title__period">.</span></h2>
+      </div>
+      <div class="section-head__side">
+        <p>Field notes, half-finished ideas, and small signals from the workbench. Hit any headline to read the whole dispatch.</p>
+        <span class="stamp">Newest first</span>
+      </div>
+    </header>
+
+    {% if posts %}
+      <ol class="post-grid">
+        {% for post in posts %}
+          <li class="post-cell" data-reveal="right" style="--reveal-order: {{ forloop.counter0 }};">
+            <article class="post-card">
+              <div class="post-card__top">
+                <span class="dispatch-no">Dispatch {{ forloop.counter|stringformat:"03d" }}</span>
+                <span class="dispatch-orbit" aria-hidden="true"></span>
+              </div>
+              <h3 class="post-card__title">
+                <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+              </h3>
+              <p class="post-card__excerpt">{{ post.text|truncatewords:30 }}</p>
+              <div class="post-card__rule" aria-hidden="true"></div>
+              <div class="post-card__meta">
+                <span class="meta-time">
+                  <svg class="meta-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="2.2" y="4.2" width="15.6" height="13.4" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.2 8.4h15.6M6.4 2.2v4M13.6 2.2v4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"j M Y" }}</time>
+                </span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span>{{ post.author_name }}</span>
+                <span class="meta-dot" aria-hidden="true">·</span>
+                <span>{{ post.reading_minutes }} min read</span>
+              </div>
+              <div class="post-card__bottom">
+                <a class="read-link" href="{{ post.get_absolute_url }}" aria-label="Read the full dispatch: {{ post.title }}">Read the dispatch <span class="arrow" aria-hidden="true">↗</span></a>
+                {% if user.is_authenticated and user.pk == post.owner_id %}
+                  <a class="edit-chip" href="{% url 'blogs:post_edit' post.pk %}">Edit post</a>
+                {% endif %}
+              </div>
+            </article>
+          </li>
+        {% endfor %}
+        <li class="post-cell post-cell--open" aria-hidden="true" data-reveal="right" style="--reveal-order: {{ post_count }};">
+          <div class="post-card post-card--next">
+            <span class="dispatch-no">Dispatch {{ post_count|add:1|stringformat:"03d" }}</span>
+            <div class="post-card--next__plus">+</div>
+            <h3 class="post-card--next__title">The next transmission<br>could be yours.</h3>
+            <p>Every voice in the log started with one small idea and a title.</p>
+            {% if user.is_authenticated %}
+              <a class="read-link" href="{% url 'blogs:post_new' %}">Write a new dispatch <span class="arrow">↗</span></a>
+            {% else %}
+              <a class="read-link" href="{% url 'blogs:post_new' %}">Sign in and write <span class="arrow">↗</span></a>
+            {% endif %}
+          </div>
+        </li>
+      </ol>
+      <p class="log-end" data-reveal="up"><span aria-hidden="true">—</span> End of log · {{ post_count }} dispatch{{ post_count|pluralize }} on the air <span aria-hidden="true">—</span></p>
+    {% else %}
+      <div class="empty-state" data-reveal="up">
+        <span class="empty-state__orbit" aria-hidden="true"></span>
+        <h3>The airwaves are quiet.</h3>
+        <p>No transmissions have been logged yet. The first one is just a title and a thought away.</p>
+        {% if user.is_authenticated %}
+          <a class="btn btn--dark btn--lg" href="{% url 'blogs:post_new' %}">Write the first dispatch <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <a class="btn btn--dark btn--lg" href="{% url 'blogs:login' %}">Sign in to write <span aria-hidden="true">↗</span></a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-title">
+  <div class="shell">
+    <div class="about__panel" data-reveal="panel">
+      <div class="about__visual" aria-hidden="true">
+        <div class="about__rings">
+          <span class="about__ring about__ring--a"></span>
+          <span class="about__ring about__ring--b"></span>
+          <span class="about__ring about__ring--c"></span>
+          <span class="about__portrait">{{ author.monogram }}</span>
+          <span class="about__satellite"></span>
+        </div>
+        <span class="about__coords">{{ author.coordinates }}</span>
+        <span class="about__since">Logging since 2026</span>
+      </div>
+      <div class="about__copy">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> About the author</p>
+        <h2 class="about__title" id="about-title">A human, <em>curious by default.</em></h2>
+        <p class="about__name">{{ author.name }} <span>— {{ author.role }}</span></p>
+        <p class="about__bio">{{ author.bio }}</p>
+        <ul class="topic-list" aria-label="Things this notebook is about">
+          {% for topic in topics %}
+            <li class="topic topic--{{ topic.tint }}">{{ topic.label }}</li>
+          {% endfor %}
+        </ul>
+        <div class="about__signoff">
+          <span>{{ author.motto }}</span>
+          <span class="signature">— {{ author.first_name }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

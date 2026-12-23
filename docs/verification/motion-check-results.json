@@ -1,0 +1,660 @@
+{
+  "initialState": {
+    "url": "http://127.0.0.1:8000/",
+    "htmlClass": "js",
+    "motionReady": true,
+    "viewport": {
+      "width": 1440,
+      "height": 1100,
+      "scrollY": 0
+    },
+    "scrollWidth": 1440,
+    "documentHeight": 2393,
+    "heroCopy": [
+      {
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "animationName": "on-hero-rise",
+        "animationDuration": "0.95s",
+        "display": "flex"
+      },
+      {
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "animationName": "on-hero-rise",
+        "animationDuration": "0.95s",
+        "display": "block"
+      },
+      {
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "animationName": "on-hero-rise",
+        "animationDuration": "0.95s",
+        "display": "block"
+      },
+      {
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "animationName": "on-hero-rise",
+        "animationDuration": "0.95s",
+        "display": "flex"
+      },
+      {
+        "opacity": 1,
+        "transform": "matrix(1, 0, 0, 1, 0, 0)",
+        "animationName": "on-hero-rise",
+        "animationDuration": "0.95s",
+        "display": "flex"
+      }
+    ],
+    "heroArt": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "animationName": "on-hero-art-in",
+      "animationDuration": "1.18s",
+      "display": "flex"
+    },
+    "orbitFloat": {
+      "opacity": 1,
+      "transform": "matrix(1, 0, 0, 1, 0, -6.53763)",
+      "animationName": "on-orbit-float",
+      "animationDuration": "7.5s",
+      "display": "block"
+    },
+    "heroDot": {
+      "opacity": 1,
+      "transform": "matrix(1.13524, 0, 0, 1.13524, 0, -1.64496)",
+      "animationName": "on-dot-pulse",
+      "animationDuration": "3.4s",
+      "display": "inline-block"
+    },
+    "heroStars": {
+      "opacity": 0.555657,
+      "transform": "none",
+      "animationName": "on-stars-breathe",
+      "animationDuration": "9s",
+      "display": "block"
+    },
+    "progress": {
+      "opacity": 1,
+      "transform": "matrix(0, 0, 0, 1, 0, 0)",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "display": "block"
+    },
+    "cells": [
+      {
+        "revealed": false,
+        "opacity": 0,
+        "transform": "matrix(0.999701, 0.0244322, -0.0244322, 0.999701, 129.6, 12)",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "display": "flex",
+        "title": "A small radio, still listening"
+      },
+      {
+        "revealed": false,
+        "opacity": 0,
+        "transform": "matrix(0.999701, 0.0244322, -0.0244322, 0.999701, 129.6, 12)",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "display": "flex",
+        "title": "Field notes from the orange hour"
+      },
+      {
+        "revealed": false,
+        "opacity": 0,
+        "transform": "matrix(0.999701, 0.0244322, -0.0244322, 0.999701, 129.6, 12)",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "display": "flex",
+        "title": "The next transmission could be yours."
+      }
+    ],
+    "about": {
+      "revealed": false,
+      "opacity": 0,
+      "transform": "matrix(0.964963, -0.00842111, 0.00842111, 0.964963, 0, 64)",
+      "animationName": "none",
+      "animationDuration": "0s",
+      "display": "grid"
+    },
+    "heroText": "✦\nA PERSONAL TRANSMISSION · ISSUE 001\n\nHi, I’m\np1nutter.\n\nI turn late-night ideas into small Python experiments, collect curious bugs, and leave hopeful notes on the way to tomorrow.\n\nREAD THE DISPATCHES\n↓\nMEET THE AUTHOR\nDISPATCHES\n2\non the record\nSIGNAL\nPublic\nread freely\nBEAMED FROM\nShenzhen, Earth\nUTC+8",
+    "loadedStyles": [
+      "http://127.0.0.1:8000/static/blogs/css/style.css",
+      "http://127.0.0.1:8000/static/blogs/css/motion.css"
+    ],
+    "loadedScripts": [
+      "http://127.0.0.1:8000/static/blogs/js/motion.js"
+    ]
+  },
+  "revealTimeline": {
+    "frames": [
+      {
+        "t": 0,
+        "progress": "scaleX(0)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": false,
+            "opacity": "0.000",
+            "x": 129.6
+          },
+          {
+            "revealed": false,
+            "opacity": "0.000",
+            "x": 129.6
+          },
+          {
+            "revealed": false,
+            "opacity": "0.000",
+            "x": 129.6
+          }
+        ]
+      },
+      {
+        "t": 88,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "0.467",
+            "x": 82.2
+          },
+          {
+            "revealed": true,
+            "opacity": "0.000",
+            "x": 129.6
+          },
+          {
+            "revealed": true,
+            "opacity": "0.000",
+            "x": 129.6
+          }
+        ]
+      },
+      {
+        "t": 170,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "0.725",
+            "x": 50.66
+          },
+          {
+            "revealed": true,
+            "opacity": "0.127",
+            "x": 117.36
+          },
+          {
+            "revealed": true,
+            "opacity": "0.000",
+            "x": 129.6
+          }
+        ]
+      },
+      {
+        "t": 265,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "0.896",
+            "x": 24.58
+          },
+          {
+            "revealed": true,
+            "opacity": "0.671",
+            "x": 57.77
+          },
+          {
+            "revealed": true,
+            "opacity": "0.000",
+            "x": 129.6
+          }
+        ]
+      },
+      {
+        "t": 372,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "0.968",
+            "x": 10.63
+          },
+          {
+            "revealed": true,
+            "opacity": "0.895",
+            "x": 24.81
+          },
+          {
+            "revealed": true,
+            "opacity": "0.667",
+            "x": 58.32
+          }
+        ]
+      },
+      {
+        "t": 482,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "0.990",
+            "x": 5.03
+          },
+          {
+            "revealed": true,
+            "opacity": "0.962",
+            "x": 12.12
+          },
+          {
+            "revealed": true,
+            "opacity": "0.875",
+            "x": 28.23
+          }
+        ]
+      },
+      {
+        "t": 652,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 1.18
+          },
+          {
+            "revealed": true,
+            "opacity": "0.995",
+            "x": 3.41
+          },
+          {
+            "revealed": true,
+            "opacity": "0.978",
+            "x": 8.49
+          }
+        ]
+      },
+      {
+        "t": 903,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 0.02
+          },
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 0.25
+          },
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 1.03
+          }
+        ]
+      },
+      {
+        "t": 1453,
+        "progress": "scaleX(0.5916)",
+        "aboutRevealed": false,
+        "cells": [
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 0
+          },
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 0
+          },
+          {
+            "revealed": true,
+            "opacity": "1.000",
+            "x": 0
+          }
+        ]
+      }
+    ],
+    "scrollY": 765
+  },
+  "aboutTimeline": {
+    "frames": [
+      {
+        "t": 0,
+        "revealed": false,
+        "opacity": "0.000",
+        "y": 64,
+        "scale": 0.965,
+        "topicAnimation": "none",
+        "topicOpacity": "1.000",
+        "ringAAnimation": "none",
+        "ringATransform": "matrix(0.920505, -0.390731, 0.390731, 0.920505, 0, 0)"
+      },
+      {
+        "t": 108,
+        "revealed": true,
+        "opacity": "0.467",
+        "y": 40.6,
+        "scale": 0.978,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "0.000",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.92362, -0.383309, 0.383309, 0.92362, 0, 0)"
+      },
+      {
+        "t": 228,
+        "revealed": true,
+        "opacity": "0.831",
+        "y": 17.39,
+        "scale": 0.99,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "0.000",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.92893, -0.370255, 0.370255, 0.92893, 0, 0)"
+      },
+      {
+        "t": 360,
+        "revealed": true,
+        "opacity": "0.955",
+        "y": 6.68,
+        "scale": 0.996,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "0.000",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.93478, -0.355227, 0.355227, 0.93478, 0, 0)"
+      },
+      {
+        "t": 529,
+        "revealed": true,
+        "opacity": "0.994",
+        "y": 1.91,
+        "scale": 0.999,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "0.614",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.941739, -0.336346, 0.336346, 0.941739, 0, 0)"
+      },
+      {
+        "t": 724,
+        "revealed": true,
+        "opacity": "1.000",
+        "y": 0.29,
+        "scale": 1,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "1.000",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.949593, -0.313484, 0.313484, 0.949593, 0, 0)"
+      },
+      {
+        "t": 1006,
+        "revealed": true,
+        "opacity": "1.000",
+        "y": 0,
+        "scale": 1,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "1.000",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.959767, -0.280797, 0.280797, 0.959767, 0, 0)"
+      },
+      {
+        "t": 1701,
+        "revealed": true,
+        "opacity": "1.000",
+        "y": 0,
+        "scale": 1,
+        "topicAnimation": "on-topic-pop",
+        "topicOpacity": "1.000",
+        "ringAAnimation": "on-ring-a",
+        "ringATransform": "matrix(0.980056, -0.198724, 0.198724, 0.980056, 0, 0)"
+      }
+    ],
+    "scrollY": 1293,
+    "bottom": {
+      "progressInline": "scaleX(1)",
+      "progressDisplay": "block",
+      "footerBottom": 1100.1,
+      "viewportHeight": 1100,
+      "scrollWidth": 1440,
+      "viewportWidth": 1440
+    }
+  },
+  "mobile": {
+    "mobileBefore": {
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 3789,
+      "cells": [
+        {
+          "revealed": false,
+          "opacity": "0"
+        },
+        {
+          "revealed": false,
+          "opacity": "0"
+        },
+        {
+          "revealed": false,
+          "opacity": "0"
+        }
+      ],
+      "heroOpacity": 1
+    },
+    "mobileCards": {
+      "cells": [
+        {
+          "revealed": true,
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "revealed": true,
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "revealed": true,
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        }
+      ],
+      "scrollWidth": 390
+    },
+    "mobileAfter": {
+      "width": 390,
+      "scrollWidth": 390,
+      "cells": [
+        {
+          "revealed": true,
+          "opacity": "1"
+        },
+        {
+          "revealed": true,
+          "opacity": "1"
+        },
+        {
+          "revealed": true,
+          "opacity": "1"
+        }
+      ],
+      "about": "1",
+      "footerBottom": 1139,
+      "viewportHeight": 844
+    }
+  },
+  "reducedMotion": {
+    "htmlClass": "",
+    "motionReady": true,
+    "heroArt": {
+      "opacity": "1",
+      "animation": "none"
+    },
+    "heroRise": "none",
+    "orbitFloat": "none",
+    "railDisplay": "none",
+    "cards": [
+      {
+        "opacity": "1",
+        "transform": "none"
+      },
+      {
+        "opacity": "1",
+        "transform": "none"
+      },
+      {
+        "opacity": "1",
+        "transform": "none"
+      }
+    ],
+    "about": {
+      "opacity": "1",
+      "transform": "none"
+    }
+  },
+  "fallback": {
+    "fallbackEarly": {
+      "cls": "js",
+      "ready": false
+    },
+    "fallbackLate": {
+      "cls": "",
+      "railDisplay": "none",
+      "cards": [
+        {
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "opacity": "1",
+          "transform": "none"
+        }
+      ]
+    }
+  },
+  "checks": [
+    {
+      "name": "motion.js started and html.js is present",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "motion.css and motion.js are both loaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "new identity copy is rendered in the hero",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "hero opening sequence is defined",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "hero is settled after load",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "floating planet, pulsing dot and breathing stars are running",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "three homepage modules are waiting off-screen at the right",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reading rail exists and starts at zero",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no horizontal overflow at desktop size",
+      "passed": true,
+      "detail": "1440/1440"
+    },
+    {
+      "name": "all three modules entered their reveal state after scrolling",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the modules truly slide in from the right (positive x moving toward zero)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the three modules are staggered and fade in",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "all modules are fully visible and in place when animation finishes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "About panel animates up into place when scrolled into view",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "About topics pop in after their panel and the orbits start turning",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reading progress reaches its end at the footer",
+      "passed": true,
+      "detail": "{\"progressInline\":\"scaleX(1)\",\"progressDisplay\":\"block\",\"footerBottom\":1100.1,\"viewportHeight\":1100,\"scrollWidth\":1440,\"viewportWidth\":1440}"
+    },
+    {
+      "name": "no horizontal overflow after every reveal",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile layout remains within the 390 px viewport",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile hero is settled, all three cards reveal while scrolling, then About reveals",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "prefers-reduced-motion keeps all content immediately visible without motion",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "if motion.js fails, the safety timer restores every hidden module",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "runtimeExceptions": [],
+  "consoleErrors": []
+}

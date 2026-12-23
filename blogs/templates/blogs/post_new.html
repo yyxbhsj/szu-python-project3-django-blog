@@ -1,0 +1,70 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}New dispatch · Orbital Notebook{% endblock %}
+{% block body_class %}page-compose{% endblock %}
+
+{% block content %}
+<section class="compose">
+  <div class="compose__stars" aria-hidden="true"></div>
+  <div class="shell compose__inner">
+    <a class="back-link" href="{% url 'blogs:home' %}#dispatches"><span aria-hidden="true">←</span> Back to all dispatches</a>
+    <div class="compose__grid">
+      <div class="compose__intro">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__spark" aria-hidden="true">✦</span> Transmit something new</p>
+        <h1 class="compose__title">Write a new <em>dispatch.</em></h1>
+        <p class="compose__lede">Put a thought on the record. Once you publish, it goes straight to the public log — and it belongs to you.</p>
+        <ol class="compose__steps">
+          <li><span class="step-no">01</span><div><strong>Give it a title</strong><p>A short, memorable name that fits on the log.</p></div></li>
+          <li><span class="step-no">02</span><div><strong>Tell the story</strong><p>A paragraph or a page — plain text, with blank lines between paragraphs.</p></div></li>
+          <li><span class="step-no">03</span><div><strong>Send the signal</strong><p>Publish, and you’ll be recorded as the author. You can edit it later.</p></div></li>
+        </ol>
+        <div class="compose__note">
+          <span class="compose__note-mark" aria-hidden="true">✦</span>
+          <p>Signed in as <strong>{{ viewer_name }}</strong>. This dispatch will be written by you and visible to everyone.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card__head">
+          <span class="form-card__file">New file · draft 01</span>
+          <span class="stamp stamp--light">Public</span>
+        </div>
+        <div class="form-card__body">
+          {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <form method="post" class="post-form" action="">
+            {% csrf_token %}
+            <div class="field-group{% if form.title.errors %} field-group--error{% endif %}">
+              <div class="field-label-row">
+                <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                <span class="field-count">Required</span>
+              </div>
+              {{ form.title }}
+              {% for error in form.title.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+              <p class="field-help">{{ form.title.help_text }}</p>
+            </div>
+            <div class="field-group{% if form.text.errors %} field-group--error{% endif %}">
+              <div class="field-label-row">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                <span class="field-count">Required</span>
+              </div>
+              {{ form.text }}
+              {% for error in form.text.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+              <p class="field-help">{{ form.text.help_text }}</p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--sun btn--lg" type="submit">Publish dispatch <span aria-hidden="true">↗</span></button>
+              <a class="btn btn--paper-ghost btn--lg" href="{% url 'blogs:home' %}#dispatches">Cancel</a>
+            </div>
+          </form>
+        </div>
+        <div class="form-card__foot">
+          <span>Author: <strong>{{ viewer_name }}</strong></span>
+          <span>∎ End of form</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

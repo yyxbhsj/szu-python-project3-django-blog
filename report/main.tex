@@ -1,0 +1,670 @@
+% !TeX program = xelatex
+% ============================================================
+%  深圳大学实验报告模板（SZU Experiment Report Template）
+% 模板来源：https://github.com/ChaoFan996/Experiment-Report-Template-SZU
+% Produced by: Chao Fan and Kewei Ou, AI School of SZU
+% 说明：封面、五个英文节名和最后的批阅页沿用模板；报告正文为本项目所写。
+%       红色文字为本人在课程要求基础上自主设计、编码、调试和验证的内容。
+% ============================================================
+
+\documentclass[a4paper,12pt]{article}
+
+% ----------------------------
+% 中文与字体支持
+% ----------------------------
+\usepackage{fontspec}
+\usepackage{xeCJK}
+% Prefer the Overleaf font when available; fall back to Windows / TeX Live fonts locally.
+\IfFontExistsTF{Noto Serif CJK SC}
+  {\setCJKmainfont{Noto Serif CJK SC}}
+  {\IfFontExistsTF{SimSun}
+    {\setCJKmainfont[AutoFakeBold=2.5]{SimSun}}
+    {\setCJKmainfont[AutoFakeBold=2.5]{FandolSong-Regular.otf}}}
+
+% ----------------------------
+% 页面设置与常用宏包（模板基础上追加排版工具）
+% ----------------------------
+\usepackage{geometry}
+\geometry{left=1in, right=1in, top=1in, bottom=1in}
+
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{calc,positioning,arrows.meta}
+\usepackage{verbatim}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\fancyhf{}
+\fancyhead[C]{}
+\fancyhead[R]{}
+\pagestyle{plain}
+\titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{7pt plus 1pt minus 1pt}{3pt}
+
+% 本人实现部分专用红色（打印和屏幕上均清晰可见）
+\definecolor{ownedred}{HTML}{C62828}
+\newenvironment{owned}{\color{ownedred}}{}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\setlength{\parskip}{1.4pt}
+\sloppy
+
+% 本报告中 = 本人编写 = 的代码一律以红色排版
+\lstdefinestyle{ownedcode}{
+  language=Python,
+  basicstyle=\ttfamily\scriptsize\color{ownedred},
+  keywordstyle=\color{ownedred}\bfseries,
+  commentstyle=\color{ownedred!85!black}\itshape,
+  stringstyle=\color{ownedred!80!black},
+  columns=fullflexible,
+  keepspaces=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  numbers=none,
+  frame=single,
+  rulecolor=\color{ownedred!45},
+  backgroundcolor=\color{ownedred!3},
+  xleftmargin=8pt,
+  xrightmargin=2pt,
+  aboveskip=4pt,
+  belowskip=3pt,
+  lineskip=-1pt,
+  extendedchars=false
+}
+\lstset{style=ownedcode}
+
+\begin{document}
+
+% ============================================================
+% 封面页（模板格式；星号处填入本人信息）
+% ============================================================
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    \Huge{\textbf{深 \ 圳 \ 大 \ 学 \ 实 \ 验  \ 报 告}}\\[1.5cm]
+
+    {\Large\textbf{课程名称}\quad\underline{\makebox[8cm][c]{Python程序设计}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{项目名称}}
+\underline{\makebox[8cm][c]{Django 个人博客}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{学 \quad \quad 院}}
+\underline{\makebox[8cm][c]{人工智能学院}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{专 \quad \quad 业}}
+\underline{\makebox[8cm][c]{人工智能}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{指导教师}}
+\underline{\makebox[8cm][c]{舒婷}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{报 \quad 告 \quad 人}}
+\underline{\makebox[3cm][c]{游鸿华}}
+\hspace{0.5cm}
+\textbf{学号}
+\underline{\makebox[3cm][c]{2025681035}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{实验时间}}
+\underline{\makebox[8cm][c]{2026/12/23}}}\\[0.5cm]
+{\Large
+\noindent\makebox[3.2cm][l]{\textbf{提交时间}}
+\underline{\makebox[8cm][c]{2026/12/23}}}\\[1.5cm]
+
+    \vfill
+    \Large{\textbf{教务处制}}
+\end{titlepage}
+
+\newpage
+
+% ============================================================
+% 正文：颜色约定 + Objectives
+% ============================================================
+\noindent\fcolorbox{ownedred}{ownedred!4}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
+    \small\color{ownedred}%
+    \textbf{颜色约定：}本报告用\textbf{红色}排印本人在课程要求基础上自主设计、编码、调试、测试和撰写的部分；
+    黑色用于模板与课程给出的固定文字、任务要求、封面信息、章节标题、批阅页和引用文献。
+    模板原有封面、五个英文节名和最后的批阅页均保留。}}
+
+\section{Objectives}
+
+{\color{black}
+\noindent\textbf{课程任务（据 Project 3 作业要求整理）.}
+使用 Django 创建项目 \texttt{Blog} 和应用 \texttt{blogs}，完成一个可本地运行的个人博客：
+首页向访客介绍作者（姓名或显示名、写什么主题）；按日期列出全部文章，显示每篇的标题和日期，并能方便地打开全文；
+用 Django admin 创建超级用户并发布两篇短文；每篇文章保存为 \texttt{BlogPost}，含 \texttt{title}、\texttt{text}、
+\texttt{date\_added}、\texttt{owner} 四个字段，刷新后文章与作者仍存在。
+作者用彼此独立的 New post 与 Edit post 表单发布、修改文章：新帖保存时把 owner 设为登录用户；
+编辑时载入原题与原正文，保存时更新同一篇而不是新建副本。游客无需登录即可读所有文章，但不能新增或编辑；
+作者可以改自己的文章，另一个已登录账号的修改必须被拒绝，而且编辑视图要在处理表单之前把登录用户与文章 owner 比较。
+最后提交可访问的 GitHub 仓库（源码、依赖、带本地运行说明的 README）和 PDF 报告，报告说明页面流、个人贡献并给出真实网站的运行证据。
+\par}
+
+\begin{owned}
+\textbf{我的目标与完成情况.}
+本项目的目标不是只让页面“看起来像一个博客”，而是让数据、身份与权限在每一次真实请求中都成立。
+我在课程要求之上给自己设定了五项验收目标：
+\begin{enumerate}[leftmargin=1.8em,itemsep=0pt,topsep=2pt]
+  \item \textbf{数据完整：}两篇初始文章由可重复执行的命令写入，日期由服务器生成并按新到旧稳定排序；
+  \item \textbf{两套独立的作者表单：}New post 与 Edit post 各自拥有表单类、URL、视图和模板；前者只新建并写入当前用户，后者只更新同一条记录；
+  \item \textbf{权限以服务器为准：}未登录用户不能新增或编辑；只有 \texttt{post.owner} 才能进入编辑处理；模板隐藏按钮只是辅助，伪造 POST 也必须被拒绝；
+  \item \textbf{形成完整作品：}采用复古未来主义的 “Orbital Notebook” 视觉与响应式布局，加入滚动触发的过渡动画，并在不支持动效或禁用 JavaScript 时仍完整可读、可操作；
+  \item \textbf{可复现、可验证：}源码、依赖和 README 自足；自动化测试、真实 Chrome 多身份流程、动效检查与作者编辑证据全部通过，并能还原演示数据。
+\end{enumerate}
+
+最终上述目标全部达到。Django 检查报告 0 个问题，29 项自动化测试全部通过；真实 Chrome 的 42 项权限流程检查、
+21 项动效检查和 17 项“作者保存编辑并还原”的最终取证也全部通过。本文中的所有网页截图均来自本地实际运行的网站，
+界面、数据、字体搭配与权限反馈均为本人实现；报告叙述、图示、表格与代码节选同样为本人完成。
+\end{owned}
+
+% ============================================================
+% 正文：Overview
+% ============================================================
+\section{Overview}
+
+\begin{owned}
+整体采用 Django 的 MTV 分层：\texttt{models.py} 定义唯一业务模型 \texttt{BlogPost}；
+\texttt{views.py} 负责读取、写入、所有权判定和反馈消息；\texttt{templates/blogs/} 下的 8 个模板负责呈现；
+\texttt{forms.py} 把请求数据校验为可信的字段；\texttt{urls.py} 将页面地址映射到视图。
+数据库使用 SQLite，认证与用户表使用 Django 自带的 \texttt{django.contrib.auth}。
+我没有引入任何第三方前端框架、CDN 或 Node 构建步骤，页面仅依赖本地字体、CSS、原生 JavaScript 和 Django 自身。
+
+\subsection{课程要求、我的实现与证据对照}
+\renewcommand{\arraystretch}{1.08}
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.55cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.15cm}@{}}
+\toprule
+\textbf{要求或风险点} & \textbf{我的实现} & \textbf{验证证据}\\
+\midrule
+首页介绍作者并列出两篇文章
+& \texttt{persona.py} 统一存 p1nutter 的显示名、简介、头像字母与主题；\texttt{home()} 用 \texttt{select\_related("owner")} 取全部文章，模板显示首屏介绍、标题、日期与摘要
+& 图~\ref{fig:home}、图~\ref{fig:motion}，游客 Chrome 检查\\
+BlogPost 字段与日期
+& 模型含 \texttt{title/text/date\_added/owner}；\texttt{auto\_now\_add} 自动写入创建时间；\texttt{Meta.ordering} 按日期和 id 倒序
+& 图~\ref{fig:home} 中 15 Dec 在 9 Dec 之前；\texttt{seed\_demo} 与迁移\\
+admin 建超级用户和两篇短文
+& \texttt{admin.py} 注册 \texttt{BlogPostAdmin}；\texttt{seed\_demo} 幂等创建 admin、p1nutter、kai 与两篇 p1nutter 的文章
+& \texttt{/admin/} 可列出并编辑两篇；数据库基线 3 用户、2 文章\\
+New / Edit 两套独立表单
+& \texttt{NewPostForm} 与 \texttt{EditPostForm} 是两个类，各有 URL、视图、模板和提交目的；前者 \texttt{commit=False} 后赋 owner，后者绑定 \texttt{instance=post}
+& 图~\ref{fig:new} 与图~\ref{fig:prefill}，29 项测试中的表单/views 用例\\
+作者修改同一条记录并持久化
+& \texttt{EditPostForm(request.POST, instance=post)} 走 UPDATE，保存后重定向到该文章详情
+& 图~\ref{fig:saved}：原 id 1 标题和正文更新，刷新仍在，首页仍 2 篇\\
+公开阅读与登录限制
+& \texttt{home/post\_detail} 不加登录限制；\texttt{post\_new/post\_edit} 加 \texttt{@login\_required}
+& 游客可读全文；直接访问新帖或编辑 URL 被 302 到登录页且无写入\\
+不同账号不得改他人文章
+& \texttt{post\_edit} 在绑定表单前比较 \texttt{request.user.pk} 与 \texttt{post.owner\_id}，不等立即返回 HTTP 403
+& 图~\ref{fig:readonly}、图~\ref{fig:403}；Kai 的 GET 与伪造 POST 均被拒；admin 前台编辑同样 403\\
+复古未来主义与滚动动画
+& 8 个响应式模板、本地字体与纯 CSS/JS 动效；\texttt{IntersectionObserver} 触发右滑入场，尊重减少动效偏好
+& 图~\ref{fig:motion} 的中间帧；21 项动效/降级检查通过\\
+\bottomrule
+\end{tabularx}
+\caption{需求—实现—证据总览（红色内容均为本人工作）}
+\label{tab:map}
+\end{table}
+
+\subsection{请求架构与页面流}
+图~\ref{fig:arch} 给出从浏览器到数据库的处理路径。左侧公开读取不要求登录，因此游客可读；中间是唯一会写
+\texttt{BlogPost} 的两条路径，登录检查和所有权判断都在视图入口完成；右侧账号流程复用 Django 认证。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\scriptsize,
+  box/.style={draw=ownedred!75!black, fill=ownedred!3, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7.5mm},
+  arr/.style={-{Latex[length=1.45mm]}, draw=ownedred!75!black, line width=0.45pt}
+]
+\node[box, text width=13.1cm] (browser) at (0,0) {\textbf{浏览器 / 表现层}：Django 模板渲染的 HTML + 本地 CSS、字体、原生 JavaScript（无外部 CDN）};
+\node[box, text width=7.1cm] (urls) at (0,-1.22) {\textbf{路由层} \texttt{blogs/urls.py}：URL 模式 $\rightarrow$ 视图函数 / 登录类视图};
+\node[box, text width=4.1cm] (read) at (-5.25,-2.72) {\textbf{公开读取}\\ \texttt{home} / \texttt{post\_detail}\\ 无登录装饰器};
+\node[box, text width=4.45cm] (write) at (0,-2.72) {\textbf{作者写入}\\ \texttt{post\_new} / \texttt{post\_edit}\\ \texttt{@login\_required}};
+\node[box, text width=4.0cm] (accounts) at (5.25,-2.72) {\textbf{账号入口}\\ \texttt{login} / \texttt{logout}\\ / \texttt{signup}};
+\node[box, text width=4.15cm] (writedetail) at (0,-4.72) {\textbf{表单与权限边界}\\ \texttt{forms.py} 校验 title/text；\texttt{post\_edit} 先比较 owner，非作者立即 403};
+\draw[arr] (browser.south) -- (urls.north);
+\draw[arr] (urls.south) -- ++(0,-0.21) -| (read.north);
+\draw[arr] (urls.south) -- (write.north);
+\draw[arr] (urls.south) -- ++(0,-0.21) -| (accounts.north);
+\draw[arr] (write.south) -- ++(0,-0.18) -- (writedetail.north);
+\node[box, draw=ownedred!80!black, fill=ownedred!10, text width=13.1cm] (db) at (0,-6.32) {\textbf{数据层} SQLite \texttt{db.sqlite3}：\texttt{blogs\_blogpost}（owner 外键 $\rightarrow$ \texttt{auth\_user}）\quad+\quad Django 用户、会话与迁移表};
+\draw[arr] (read.south) -- ++(0,-0.32) -| (db.north);
+\draw[arr] (writedetail.south) -- (db.north);
+\draw[arr] (accounts.south) -- ++(0,-0.32) -| (db.north);
+\end{tikzpicture}
+\caption{Orbital Notebook 的请求处理架构：公开读、受保护的写、账号认证三条路径}
+\label{fig:arch}
+\end{figure}
+
+页面流程可概括为四条：\textbf{(i) 公开阅读}：游客打开 \texttt{/} 看首页介绍与全部文章，点标题进入
+\texttt{/posts/<id>/} 读全文，不登录也可完成；\textbf{(ii) 登录与退出}：右上角 Sign in 进入统一登录页，
+登录成功回到首页（若因访问受保护页被拦截，则回到 \texttt{next} 指向的页面）；退出是以 POST 提交的 logout；
+\textbf{(iii) 发布}：p1nutter 点 New post 打开空白独立表单，提交有效标题与正文后在详情页看到成功横幅，
+新文章归当前登录用户并显示在首页最新位置；\textbf{(iv) 编辑}：只有作者在详情页看到 Edit this post，
+点击后表单已装好原标题与全文，保存后回到同一 URL 并看到 “Changes saved” 横幅，刷新仍保留；其他已登录账号
+看不到编辑按钮，直接在地址栏输入编辑地址会看到身份说明与 403 拒绝页。
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.45cm}>{\raggedright\arraybackslash}p{3.8cm}>{\centering\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{URL} & \textbf{视图} & \textbf{登录要求} & \textbf{用途}\\
+\midrule
+\texttt{/} & \texttt{home} & 否 & 公开首页：作者介绍、按日期倒序的文章卡片与 About 面板\\
+\texttt{/posts/<id>/} & \texttt{post\_detail} & 否 & 公开全文、日期、作者；仅所有者显示编辑入口\\
+\texttt{/posts/new/} & \texttt{post\_new} & 是 & New post 独立表单；POST 成功新建一条记录\\
+\texttt{/posts/<id>/edit/} & \texttt{post\_edit} & 是 + 所有者 & Edit post 独立表单；非所有者无论 GET/POST 均 403\\
+\texttt{/accounts/login/}\newline\texttt{/accounts/logout/}\newline\texttt{/accounts/signup/} & 认证类视图 / \texttt{signup} & 视情况 & 登录、POST 退出、可选的普通账户注册\\
+\texttt{/admin/} & Django admin & staff / superuser & 后台管理；超级用户可在这里管理全部文章和用户\\
+\bottomrule
+\end{tabularx}
+\caption{URL 路由、认证要求与页面职责（本人实现）}
+\label{tab:routes}
+\end{table}
+
+\end{owned}
+
+% ============================================================
+% 正文：Implementations
+% ============================================================
+\section{Implementations}
+
+\begin{owned}
+\subsection{数据模型、时间与排序}
+博客的核心是 \texttt{blogs/models.py} 中的 \texttt{BlogPost}。我保留课程要求的四个字段名，并额外定义排序和只读展示辅助：
+\begin{lstlisting}
+class BlogPost(models.Model):
+    title = models.CharField(max_length=200)
+    text = models.TextField()
+    date_added = models.DateTimeField(auto_now_add=True)
+    owner = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="blog_posts",
+    )
+
+    class Meta:
+        ordering = ["-date_added", "-id"]
+\end{lstlisting}
+
+\texttt{title} 限长 200，\texttt{text} 存全文。\texttt{date\_added} 使用 \texttt{auto\_now\_add=True}，只在第一次保存时由服务器写入，
+既保证两篇种子文章有真实时间，也避免用户在表单里伪造日期；两篇文章的时间相同时再用主键倒序，排序稳定。
+\texttt{owner} 指向 \texttt{settings.AUTH\_USER\_MODEL} 而不是写死某个 User 类，\texttt{on\_delete=CASCADE}，
+反向名 \texttt{blog\_posts} 方便从用户取文章。\texttt{get\_absolute\_url()} 用 \texttt{reverse("blogs:post\_detail")} 生成详情地址，
+保存成功后统一重定向到这里。属性 \texttt{author\_name} 在全名非空时显示全名，否则退回用户名，因此 p1nutter 显示为用户名，
+Kai Chen 显示为姓名；\texttt{reading\_minutes} 按空白分词，$\max(1,\lceil \text{词数}/200\rceil)$ 估算阅读时长。
+模型通过 \texttt{makemigrations} 生成 \texttt{0001\_initial.py}，由 \texttt{migrate} 落成真实表。
+
+管理端在 \texttt{blogs/admin.py} 注册 \texttt{BlogPostAdmin}：列表显示标题、作者、创建时间，可按作者和日期筛选，
+可按标题、正文或作者用户名搜索，\texttt{date\_added} 只读，后台编辑页可调整标题、正文和作者。
+\texttt{seed\_demo} 是幂等管理命令：它用 \texttt{get\_or\_create} 准备 admin、p1nutter、kai 三个账号并只补缺失的两篇短文；
+因为 \texttt{auto\_now\_add} 会忽略显式传入的时间，它在创建后用 \texttt{QuerySet.update()} 把两篇文章的创建时间写成
+“当前时间前 1 天 3 小时”和“前 7 天 2 小时”，重复执行只刷新账号口令而不覆盖已修改的文章正文。
+
+\subsection{两套表单与两条写入路径}
+页面上有两个独立的作者表单：New post 和 Edit post。我在 \texttt{forms.py} 中让它们分别继承
+\texttt{ModelForm} 的公共字段与样式，但对外是两个不同类 \texttt{NewPostForm}、\texttt{EditPostForm}，
+并分别由 \texttt{post\_new}、\texttt{post\_edit} 视图、各自模板和 URL 处理。两者的 \texttt{Meta.fields} 都只有
+\texttt{("title","text")}，不包含 \texttt{owner}、\texttt{date\_added}，因此浏览器额外构造的 POST 字段不能改变归属或时间。
+\texttt{clean\_title()} 与 \texttt{clean\_text()} 去除首尾空白并拒绝纯空白内容，空表单会带着错误提示重新显示而不会写库。
+最关键的两段视图逻辑如下（为节省篇幅省略了消息、模板上下文和错误回显的细节，仓库保存逐行完整源码）：
+
+\begin{lstlisting}
+@login_required
+def post_new(request):
+    if request.method == "POST":
+        form = NewPostForm(request.POST)
+        if form.is_valid():
+            post = form.save(commit=False)   # do not write before ownership is set
+            post.owner = request.user         # owner comes from the signed-in session
+            post.save()
+            return redirect(post.get_absolute_url())
+    else:
+        form = NewPostForm()
+    return render(request, "blogs/post_new.html", {"form": form})
+
+
+@login_required
+def post_edit(request, post_id):
+    post = get_object_or_404(BlogPost.objects.select_related("owner"), pk=post_id)
+    if request.user.pk != post.owner_id:     # server-side boundary, before any form work
+        return render(request, "blogs/403.html",
+                      {"post": post, "viewer_name": _viewer_name(request)}, status=403)
+    if request.method == "POST":
+        form = EditPostForm(request.POST, instance=post)
+        if form.is_valid():
+            post = form.save()                # UPDATE the same primary key
+            return redirect(post.get_absolute_url())
+    else:
+        form = EditPostForm(instance=post)    # GET preloads the existing title and text
+    return render(request, "blogs/post_edit.html", {"form": form, "post": post})
+\end{lstlisting}
+
+新建走 INSERT、编辑走 UPDATE，是两条语义不同的路径。\texttt{form.save(commit=False)} 只构造尚未入库的实例，
+下一行由服务端把 \texttt{owner} 设为 \texttt{request.user} 后才首次保存；页面不会、也不能提交 owner。
+编辑时先取得 \texttt{post}，再把同一个对象作为 \texttt{instance} 交给 \texttt{EditPostForm}；校验通过调用 \texttt{post.save()}，
+Django 按已有主键发出 UPDATE，因此主键、owner 与原创建日期都保持，也不会在首页多出副本。
+GET 使用 \texttt{EditPostForm(instance=post)} 渲染，浏览器里的标题框和正文框已填入原值，前端看到的是“修改已有”而不是“重新创建”。
+保存成功后我采用 Post/Redirect/Get：重定向到同一详情页并带一条一次性成功消息，刷新结果页不会重复提交。
+若标题或正文校验失败，重新渲染的表单单据不回写数据库，已保存内容不受影响。
+
+\subsection{认证、授权与安全边界}
+身份认证复用 Django：三个演示用户的口令以哈希形式保存，登录成功由会话 Cookie 标识当前用户，所有表单带 CSRF token。
+\texttt{@login\_required} 在进入 \texttt{post\_new} 或 \texttt{post\_edit} 前检查会话；游客的 GET 或 POST 都会被重定向到
+\texttt{/accounts/login/?next=...}，因为装饰器包住整个视图，未通过认证时内部代码一行也不会执行。
+\texttt{OrbitLoginView} 继承 \texttt{LoginView} 仅替换模板和表单样式，\texttt{OrbitLogoutView} 继承 \texttt{LogoutView}，
+退出使用 POST；另提供普通用户注册，注册者只能成为普通成员而不是超级用户。
+
+编辑权限不是“登录即可”。我在视图中定义并复用一个判断：
+\begin{lstlisting}
+def _can_edit(request, post):
+    return request.user.is_authenticated and request.user.pk == post.owner_id
+\end{lstlisting}
+详情页用它决定是否显示编辑卡片；真正决定请求命运的是 \texttt{post\_edit} 在方法分派之前执行的
+\texttt{request.user.pk != post.owner\_id}。不相等时立刻渲染 \texttt{blogs/403.html} 并返回 HTTP 403，
+此时还没有执行 \texttt{EditPostForm(request.POST, instance=post)}，因此无论访问方法、请求体是否合法、CSRF 是否有效，
+非所有者都到不了校验或保存语句。\texttt{request.user} 来自签名会话而不是可任填的表单字段，所以把 POST 中的
+\texttt{owner=2} 改成自己也不会改变判定。不存在的 id 由 \texttt{get\_object\_or\_404} 返回 404，不泄露编辑界面。
+\texttt{is\_staff}/超级用户身份也不能绕过公开编辑路由，因为比较的是主键；但 admin 是独立的站点管理入口，
+超级用户在那里可按课程要求管理所有 \texttt{BlogPost} 和用户，这两条路径职责不同。
+
+模板自动转义文章文本，正文以纯文本段落呈现而不是拼接 HTML；所有写操作有 CSRF 防护；查询全部经 ORM，未拼接 SQL。
+页面只在 \texttt{can\_edit} 为真时显示 Edit 按钮，但这只是减少误操作和明确反馈的界面层，不能替代上述服务器检查。
+拒绝页还明确写出当前登录显示名、文章作者与“nothing was saved”，让权限知识对普通用户也是可理解的。
+
+\subsection{界面、动效与渐进增强}
+\paragraph{复古未来主义视觉.} 我把网站设定为作者 p1nutter 的 “Orbital Notebook（轨道笔记本）”：深空蓝
+\#0f0d24 与墨色 \#141229 作底，奶油纸色 \#f6edda 作文章卡片，橙色 \#ff6b35 与青色 \#7fe3d4 作强调。
+首屏左侧是大字号自我介绍 “Hi, I'm p1nutter.” 和新简介，右侧是自绘 SVG 条纹行星、卫星、轨道与徽章；
+下方 Latest transmissions 区域把两篇文章和一张邀请卡做成三块带硬阴影的“传讯”；About 面板用 “P1” 单字标和轨道环介绍作者。
+字体全部下载到本地并以 \texttt{@font-face} 提供，包括 Unbounded、Instrument Serif、Space Grotesk、Space Mono；
+\texttt{persona.py} 集中定义显示名、简介、角色、地点、箴言，\texttt{context\_processors.py} 把作者资料和当前登录显示名注入每个模板，
+所以页眉、正文、页脚、登录页提示与拒绝页的身份称呼都一致。布局在 1440\,px 桌面与 390\,px 手机宽度下均检查过，
+手机端 \texttt{scrollWidth} 等于 390，未出现横向溢出。模板层次为 \texttt{base.html} 统一页眉页脚、消息横幅、
+阅读进度条与静态资源，其余 \texttt{home}、\texttt{post\_detail}、\texttt{post\_new}、\texttt{post\_edit}、\texttt{login}、
+\texttt{signup}、\texttt{403} 七个页面模板分别继承，共 8 个文件。
+
+\paragraph{滚动入场的实现.} 动效层只有一个原生脚本 \texttt{motion.js}（约 3\,KB）和一份 \texttt{motion.css}，不依赖动画库。
+\texttt{base.html} 头部先判断：只有浏览器支持 \texttt{IntersectionObserver} 且没有设置 \texttt{prefers-reduced-motion: reduce}
+时才给 \texttt{html} 加 \texttt{js} 类；否则一开始就不隐藏任何内容。CSS 只在 \texttt{html.js [data-reveal]} 下设置初始状态，
+例如向右入场的模块被放到 \texttt{translate3d(clamp(76px,9vw,150px),12px,0) rotate(1.4deg)}，透明处为 0；
+加上 \texttt{.is-revealed} 后过渡到 \texttt{translate3d(0,0,0)} 和完全不透明。
+过渡时长为透明度 0.72\,s、位移 0.98\,s，使用 \texttt{cubic-bezier(0.16,1,0.3,1)} 缓出；
+延迟由 \texttt{var(--reveal-order) * 118ms} 决定。首页给第二屏的循环项写入 \texttt{forloop.counter0}：第一篇文章序号 0、
+第二篇序号 1、第三张邀请卡序号 2，所以到达第二屏时三个模块依次从右侧不同时刻滑入，而不是整块同时出现。
+继续往下，About 面板上浮缩放入场，P1 头像落位，四枚主题标签按序弹出，装饰轨道环缓慢转动。
+
+\paragraph{触发与可访问性.} 脚本查询所有 \texttt{[data-reveal]}，建立 \texttt{IntersectionObserver}，以
+\texttt{threshold: 0.12} 和底部 \texttt{rootMargin: "0px 0px -8\% 0px"} 判定进入视口；元素相交就添加
+\texttt{is-revealed} 并立即 \texttt{unobserve}，动画只播放一次，不会在滚动中反复抖动。脚本还以
+\texttt{requestAnimationFrame} 合并滚动事件更新顶部阅读进度条；其他页面也有分层的入场过渡，
+支持的浏览器还有跨文档 View Transition。若脚本因异常未启动，头部 2.5\,s 的保险计时器会移除 \texttt{js} 类让内容可见；
+若用户系统开启“减少动态效果”，CSS 媒体查询直接令所有内容可见且不位移，脚本也监听偏好实时切换。
+打印时所有隐藏状态被取消。也就是说动画是增强层：关掉 JavaScript、切换 reduced-motion 后，阅读、发帖、编辑与权限仍完全可用。
+\end{owned}
+
+% ============================================================
+% 正文：Results
+% ============================================================
+\section{Results}
+
+\begin{owned}
+\subsection{复现环境与演示账号}
+运行环境为 Windows 上的 Python 3.12 虚拟环境、Django 6.1.4、SQLite 3，浏览器取证使用真实 Chrome 158（headless CDP 驱动，1440\,px 与 390\,px 两种视口）。
+项目无需联网即可运行，因为字体、纹理、图标、CSS 与 JavaScript 全部在仓库中。进入项目目录后按 README 执行：
+\begin{lstlisting}[language=,basicstyle=\ttfamily\scriptsize\color{ownedred}]
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+\end{lstlisting}
+打开 \url{http://127.0.0.1:8000/}。三个本地演示账号如下（登录页的可折叠 “Demo accounts for this local build” 给出同样信息；
+仅为本地验收口令，请勿用于生产）：
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+\textbf{登录名} & \textbf{口令} & \textbf{显示名} & \textbf{定位}\\
+\midrule
+\texttt{p1nutter} & \texttt{orbital-demo-2026} & p1nutter & 两篇初始文章的作者；可发布自己的文章、编辑自己的文章\\
+\texttt{kai} & \texttt{orbital-demo-2026} & Kai Chen & 第二个普通成员；可发布并编辑自己的文章，不能改 p1nutter 的\\
+\texttt{admin} & \texttt{orbital-admin-2026} & Site Admin & 超级用户；在 \texttt{/admin/} 管理全部记录，前台编辑仍按 owner 判断\\
+\bottomrule
+\end{tabularx}
+\caption{本地演示身份（p1nutter 的第二个字符是数字 1）}
+\label{tab:accounts}
+\end{table}
+
+\subsection{公开首页：p1nutter 的介绍与按日期排列的全部文章}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\linewidth]{figs/home-desktop.png}
+\caption{公开首页整页：p1nutter 的新介绍、两篇带日期的文章（新到旧）和 About 面板；游客未登录}
+\label{fig:home}
+\end{figure}
+
+图~\ref{fig:home} 是未登录浏览器刚打开首页时从站内真实截取的整页（1440$\times$2393）。可以同时看到：
+页眉品牌 Orbital Notebook 与 Sign in / Write a post；首屏大标题 “Hi, I'm p1nutter.”、新简介、Read the dispatches
+和 Meet the author 两个按钮以及 Dispatches 2 / Public / Shenzhen 三枚统计；Latest transmissions 区域正好有两张文章卡，
+第一张标题 “A small radio, still listening”、日期 15 Dec 2026，第二张 “Field notes from the orange hour”、日期 9 Dec 2026，
+更新的在前；每张卡都显示作者 p1nutter、约 1 min read 和 Read the dispatch 链接；右侧是邀请访客注册的第三张卡；
+再往下是 About 作者面板与页脚。作为游客，这一页没有 Edit 按钮，访客可点标题读全文，全文页仍不要求登录。
+
+\subsection{作者编辑：表单预填、保存成功并在刷新后保留}
+下面三张图来自 2026-12-23 用真实登录表单和真实编辑表单完成的最终取证。\texttt{p1nutter} 登录后页眉显示其身份，
+打开 New post 得到独立的新建表单（图~\ref{fig:new}）：标题与正文为空，右上写着 NEW FILE · DRAFT 01，底部显示 AUTH \\
+p1nutter、发布按钮为 PUBLISH DISPATCH；POST 后由服务器把 owner 设为自己并跳到新文章详情。
+图~\ref{fig:prefill} 则是打开已有文章 id 1 的 Edit post 表单：页面标题 “Revise your dispatch.”，右上 EDITING DISPATCH 001 / IN SYNC，
+标题框预填 “A small radio, still listening”，正文框已有原文（共 947 个字符，滚动条可见其余内容），下方提示
+“Author check passed. You're editing as p1nutter, the owner of this dispatch.”，按钮为 SAVE CHANGES。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\linewidth]{figs/new-post.png}
+\caption{p1nutter 的独立 New post 表单：空标题、空正文，作者固定为当前登录用户}
+\label{fig:new}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.58\linewidth]{figs/edit-prefilled.png}
+\caption{独立 Edit post 表单打开 id 1：原题和全文被预填，页面反馈作者检查已通过}
+\label{fig:prefill}
+\end{figure}
+
+随后我在真实表单中把标题改为 “A small radio, still listening — tuned in again”，
+并在正文末尾追加一段 “Revision note: one small change can make the signal clearer. The page remembered it after the save.”，
+点击 SAVE CHANGES。结果如图~\ref{fig:saved}：顶部出现青绿色成功横幅
+“Changes saved — the same dispatch now carries your update.”；地址和主键仍是 \texttt{/posts/1/}，
+大标题已经是改为后的文字，正文原四段保留且末尾出现新追加的 Revision note，作者仍为 p1nutter，右侧仍显示编辑入口。
+脚本接着重新 GET \texttt{/posts/1/}，新标题与新段落仍在，说明写入已持久化而非仅一次响应；再访问首页，仍只有两张文章卡，
+第一张标题更新、第二张不变，没有生成第三篇。紧接着脚本再次打开编辑表单，把原标题与原文原样写回并刷新确认：
+数据库恢复两篇初始文章，页面顶部的临时取证内容未留下。两次真实保存共 17 项断言全部通过，是最终报告的直接证据。
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figs/edit-saved.png}
+\caption{作者保存修改后的同一篇文章：成功横幅、新标题、追加的正文均可见；刷新后仍持久，随后已还原原始内容}
+\label{fig:saved}
+\end{figure}
+
+\subsection{其他登录账号：只读界面与 HTTP 403 拒绝}
+退出 p1nutter 后以 \texttt{kai} 登录（显示名 Kai Chen）。打开 p1nutter 的文章时（图~\ref{fig:readonly}），
+页眉显示 “signed in as Kai Chen”，其可正常使用 New post 发自己的文章，但 p1nutter 的文章右侧是深色
+“EDIT ACCESS / Read-only for you.” 卡片，而不是橙色的作者编辑卡；页面没有 Edit this post 链接，正文照常公开可读。
+接着在地址栏直接输入 \texttt{http://127.0.0.1:8000/posts/1/edit/}，得到图~\ref{fig:403} 的完整 HTTP 403 页面：
+大号 “403 FORBIDDEN”、标题 “This dispatch isn't yours to edit.”，并解释 “You're signed in as Kai Chen,
+but ‘A small radio, still listening’ was written by p1nutter. Only the author can change it — ... nothing was saved.”
+页面底部状态条还比较 signed in: Kai Chen 与 owner: p1nutter，并提供回到文章或首页的出口。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\linewidth]{figs/other-user-readonly.png}
+\caption{Kai Chen 登录后看 p1nutter 的文章：可读，但只见 Read-only 说明，没有编辑按钮}
+\label{fig:readonly}
+\end{figure}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\linewidth]{figs/refused-403.png}
+\caption{Kai 直接请求 \texttt{/posts/1/edit/} 的真实浏览器结果：HTTP 403，身份与文章 owner 被明确比较，未保存任何修改}
+\label{fig:403}
+\end{figure}
+
+为验证拒绝不是只靠隐藏按钮或只拦截 GET，真实 Chrome 的权限流程还以 Kai 的有效会话和页面 CSRF token 向
+\texttt{/posts/1/edit/} 提交了修改后的标题与正文的伪造 POST，服务器仍返回 403 且再读记录确认标题、正文、owner 均未改变。
+同一流程还让 Kai 新建并编辑自己的文章成功，确认“不能改别人的”不等于“不能写博客”。以 \texttt{admin} 登录后，
+\texttt{/admin/blogs/blogpost/} 能列出 p1nutter 与 Kai 的文章，admin 的 change form 能打开并管理 p1nutter 的文章；
+但以 Site Admin 的会话直接访问公开的 \texttt{/posts/1/edit/} 同样得到 403，详情页也只读，证明公开编辑路由严格按 owner 而非按权限等级放行。
+Django 测试还覆盖了一个 \texttt{is\_staff=True} 的非 owner 账号，同样被拒。
+
+\subsection{滚动过渡动画：第二屏三个模块从右滑入}
+图~\ref{fig:motion} 不是设计稿，而是真实游客首页从顶部逐渐滚到第二屏时，在过渡进行中抓取的 1440$\times$1100 中间帧：
+上方细阅读进度条已开始增长，第一、第二张文章卡已经基本到位（仍有轻微透明与位移），右侧第三张邀请卡正从更靠右的位置、
+以较低不透明度进入，三者的状态明显不同步，直观显示依次错开的从右滑入。动效探针记录到首屏静止后，
+三块依次从右侧正位移经过中间帧到 0，透明度从小于 1 过渡到 1；静止后三块均为 \texttt{is-revealed}、完整不透明且回到原位。
+在第二屏触发之前它们按设计处于右侧预定位；页面底部 About 面板随后上浮、头像与标签依次入场也能观察到。
+移动端 390\,px 下仍按滚动逐个显现且无横向溢出；系统设置减少动效时，探针确认三块与 About 全部立即显示、无动画过渡；
+强制禁用页面 JavaScript 后，所有正文、表单按钮仍在文档流中可见可用。这些降级路径均通过 21 项动效检查且无未捕获的 JavaScript 异常。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.80\linewidth]{figs/motion-midframe.png}
+\caption{首页第二屏的实测中间帧：左、中文章卡先到，右侧邀请卡仍在靠右且半透明的位置，体现错峰右滑}
+\label{fig:motion}
+\end{figure}
+
+\subsection{自动化与真实浏览器验证汇总}
+上述行为不仅有截图，也有可重复执行的断言。Python 测试用独立的测试数据库真实走 Django 测试客户端；
+真实浏览器流程用无框架 Node 脚本通过 Chrome DevTools Protocol 驱动一个真实 Chrome 实例，操作真实输入框、按钮和 Cookie。
+结果汇总于表~\ref{tab:checks}，原始 JSON 记录随仓库的 \texttt{docs/verification/} 保存。
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} c X@{}}
+\toprule
+\textbf{检查} & \textbf{结果} & \textbf{覆盖重点}\\
+\midrule
+\texttt{manage.py check} & 0 个问题 & 项目配置、URL、模型、模板检查未报告错误\\
+Django 自动化测试 \texttt{test blogs -v 2} & 29 / 29 通过 & 公开阅读与404；登录/退出/注册；两套表单；owner 赋值；原地更新；空值校验；GET/POST 越权拒绝；staff 不绕过；管理员后台；种子命令幂等\\
+真实 Chrome 权限流程 & 42 / 42 通过 & 游客/作者/Kai/admin 的真实登录、页面、表单、Cookie 与 CSRF 请求；刷新持久化；首页不重复；无权限不改库\\
+动效与降级检查 & 21 / 21 通过 & 初始右偏移→中间帧→归零；三个模块错峰与渐显；移动端不溢出；减少动效偏好；无 JavaScript 可见\\
+作者编辑最终取证（本次报告） & 17 / 17 通过 & 原生登录、预填 947 字符、改题改正文、成功横幅、同 URL、刷新持久、首页仍 2 篇、还原成功、0 个脚本异常\\
+\bottomrule
+\end{tabularx}
+\caption{本报告提交前的验证汇总（2026-12-20 权限/动效测试；2026-12-23 作者编辑取证与单元测试复查）}
+\label{tab:checks}
+\end{table}
+
+边界与异常也做了检查：未知文章 id 返回 404；游客伪造 POST 被重定向登录；空白标题或空白正文不会保存；
+无效编辑保留原内容并显示错误；退出后返回公开首页；后台仅 staff/superuser 可进；重复运行 \texttt{seed\_demo} 不增加用户或文章。
+最终数据库为 3 个用户、p1nutter 的 2 篇初始文章，取证期间的修订正文、临时新建文章均未留在提交状态。
+\end{owned}
+
+% ============================================================
+% 正文：Discussion
+% ============================================================
+\section{Discussion}
+
+\begin{owned}
+\subsection{主要收获与设计考虑}
+本项目把“能显示页面的网页”与“能正确维护数据和权限的 Web 应用”区分开来。最核心的体会是：
+\textbf{浏览器里看到什么只是结果，真正的边界在服务器。} 详情页是否显示 Edit 按钮由 \texttt{\_can\_edit} 决定，但即使模板被篡改、
+或者另一个已登录用户手工发 POST，只要视图在绑定表单之前比较 \texttt{request.user.pk} 与 \texttt{post.owner\_id} 并返回 403，
+数据就不会被改。把 owner 字段排除在 ModelForm 之外、从 \texttt{request.user} 赋值，使“作者是谁”不由客户端决定。
+把 New 与 Edit 分成不同的表单类、URL、模板和提交意图，也避免了一个视图既要新建又要编辑时的条件分支错误；
+特别是 Edit 绑定已有 \texttt{instance} 才能保证刷新后是同一篇的更新而不是新发一篇。
+
+第二个体会是\textbf{动效也要讲可退化性。} 只要用 JS 给内容加隐藏初态，就必须考虑脚本没加载、浏览器太旧或用户需要减少动效的情形。
+我让 \texttt{html.js} 只有在特性支持和动效偏好都允许时才存在，CSS 的隐藏与位移全部限定在这个类下，并设置超时移除的保险；
+动画元素相交一次后停止观察，不在滚动时反复重播。这样既有“滑到第二屏时三块依次从右滑入”的可见效果，也不以牺牲可读内容换取装饰。
+第三个体会是\textbf{好的反馈能解释权限}：403 页不是干巴巴的报错，它用登录者与作者姓名解释谁不能改、为什么没有保存，让合法用户知道如何登录为作者。
+
+\subsection{不足与可改进方向}
+本项目定位为课程要求的本地可运行演示，因此仍有清楚的边界：数据库用 SQLite、开发服务器与默认 DEBUG/DEV 密钥便于验收，
+但若公开部署应改用 PostgreSQL 等生产数据库、开启 HTTPS、设置随机 \texttt{DJANGO\_SECRET\_KEY}、关闭 DEBUG，并用生产级 WSGI/ASGI 服务器与反向代理托管静态文件，演示口令也必须更换。
+功能上目前只支持纯文本文章，暂未做图片上传、Markdown 渲染、分页、标签归档、搜索或评论；文章量增大后首页一次取全部文章需要分页，
+阅读时长与摘要也只是简单估算。测试方面 29 项自动化与真实浏览器流程覆盖了主要权限矩阵，但尚未加入持续集成或跨浏览器/屏幕阅读器的完整可访问性审计。
+后续我会优先补上分页与生产配置、再用可选的标签与搜索提升真实写作体验，并为 CI 固定自动化验证。
+
+尽管有这些限制，课程要求的“公开读、登录写、作者改自己的、他人被服务器拒绝、两篇初始文章与可访问仓库”已全部达成；
+我从零完成了模型、迁移、表单、视图、模板、动效、种子命令、测试与报告，对 Django 的请求生命周期、ORM、认证会话和 Web 安全边界有了可操作的理解。
+\end{owned}
+
+% ---------------- 引用文献（黑色，非本人实现内容） ----------------
+{\color{black}\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+\bibitem{template} Chao Fan, Kewei Ou. Experiment-Report-Template-SZU [EB/OL]. \url{https://github.com/ChaoFan996/Experiment-Report-Template-SZU}.
+\bibitem{django} Django Software Foundation. Django 6.1 Documentation: Models, Form handling, Authentication and Admin [EB/OL]. \url{https://docs.djangoproject.com/en/6.1/}.
+\bibitem{mdn} MDN Web Docs. IntersectionObserver API [EB/OL]. \url{https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver}.
+\bibitem{reduce} MDN Web Docs. prefers-reduced-motion [EB/OL]. \url{https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion}.
+\end{thebibliography}
+}
+
+\newpage
+
+% ============================================================
+% 批阅与成绩评定页（模板原样保留）
+% ============================================================
+{\color{black}
+\begin{tikzpicture}[remember picture, overlay]
+  \draw[thick]
+    ($(current page.north west)+(2cm,-3cm)$)
+    rectangle
+    ($(current page.south east)+(-2cm,3.5cm)$);
+\end{tikzpicture}
+
+\vspace{1cm}
+
+\noindent \textbf{指导教师批阅意见：}
+\vspace{6cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent \textbf{成绩评定：}
+\vspace{2cm}
+\hfill
+
+\vspace{1cm}
+
+\noindent
+\hfill
+\textbf{指导教师签字：}\quad\quad\quad\quad\quad\\[0.5cm]
+
+\hfill
+\textbf{年}\quad\quad
+\textbf{月}\quad\quad
+\textbf{日}\quad
+
+\vspace{1cm}
+
+\noindent \textbf{备注：}
+
+\begin{tikzpicture}[remember picture, overlay]
+  \node[
+    anchor=north west,
+    inner sep=0pt,
+    text width=\dimexpr\paperwidth-4cm\relax
+  ] at ($(current page.south west)+(2cm,3.1cm)$) {
+    \begin{minipage}{\dimexpr\paperwidth-4cm\relax}
+      \small
+      \noindent
+      \textbf{注：}\;1、报告内的项目或内容设置，可根据实际情况加以调整和补充。\\[0.2cm]
+      \phantom{\textbf{注：}\;}2、教师批改学生实验报告时间应在学生提交实验报告时间后 10 日内。
+    \end{minipage}
+  };
+\end{tikzpicture}
+}
+
+\end{document}

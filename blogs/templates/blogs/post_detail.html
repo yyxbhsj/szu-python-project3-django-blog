@@ -1,0 +1,101 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ post.title }} · Orbital Notebook{% endblock %}
+{% block meta_description %}{{ post.text|truncatewords:24 }} — a dispatch by {{ post.author_name }} on Orbital Notebook.{% endblock %}
+{% block body_class %}page-detail{% endblock %}
+
+{% block content %}
+<section class="detail-hero">
+  <div class="detail-hero__stars" aria-hidden="true"></div>
+  <span class="detail-hero__watermark" aria-hidden="true">{{ post.pk|stringformat:"02d" }}</span>
+  <div class="shell detail-hero__inner">
+    <a class="back-link" href="{% url 'blogs:home' %}#dispatches"><span aria-hidden="true">←</span> Back to all dispatches</a>
+    <div class="detail-hero__meta">
+      <span class="pill pill--orange">Dispatch {{ post.pk|stringformat:"03d" }}</span>
+      <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"j F Y" }}</time>
+      <span class="slash" aria-hidden="true">/</span>
+      <span>{{ post.author_name }}</span>
+      <span class="slash" aria-hidden="true">/</span>
+      <span>{{ post.reading_minutes }} min read</span>
+    </div>
+    <h1 class="detail-hero__title">{{ post.title }}</h1>
+    <div class="detail-hero__footer">
+      <span class="detail-hero__channel"><i aria-hidden="true"></i> Public transmission · open to everyone</span>
+      <span class="detail-hero__issue">Orbital Notebook · Entry {{ post.pk|stringformat:"03d" }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="detail-body">
+  <div class="shell detail-body__grid">
+    <article class="paper" aria-label="Dispatch text">
+      <div class="paper__top">
+        <span>Transmission / {{ post.pk|stringformat:"03d" }}</span>
+        <span class="paper__stars" aria-hidden="true">✦ &nbsp;✦ &nbsp;✦</span>
+      </div>
+      <div class="prose">
+        {{ post.text|linebreaks }}
+      </div>
+      <footer class="paper__footer">
+        <div class="signature-block">
+          <span class="avatar" aria-hidden="true">{{ post.author_name|slice:":1" }}</span>
+          <span class="signature-block__text">
+            <small>Sent by</small>
+            <strong>{{ post.author_name }}</strong>
+          </span>
+        </div>
+        <span class="paper__stamp" aria-hidden="true">Clear signal<i>★</i></span>
+      </footer>
+    </article>
+
+    <aside class="detail-aside" aria-label="Dispatch details">
+      <div class="aside-card">
+        <span class="aside-card__label">Dispatch card</span>
+        <dl class="aside-card__list">
+          <div>
+            <dt>Logged</dt>
+            <dd>{{ post.date_added|date:"j M Y" }}</dd>
+          </div>
+          <div>
+            <dt>Author</dt>
+            <dd>{{ post.author_name }}</dd>
+          </div>
+          <div>
+            <dt>Length</dt>
+            <dd>{{ post.reading_minutes }} min read</dd>
+          </div>
+          <div>
+            <dt>Channel</dt>
+            <dd><span class="live-dot" aria-hidden="true"></span>Public</dd>
+          </div>
+        </dl>
+      </div>
+
+      {% if can_edit %}
+        <div class="aside-card aside-card--owner">
+          <span class="aside-card__label">Author access</span>
+          <p class="aside-card__heading">This one’s yours.</p>
+          <p>You wrote this dispatch. Change a word, add a thought — the record updates in place.</p>
+          <a class="btn btn--sun btn--block" href="{% url 'blogs:post_edit' post.pk %}">Edit this post <span aria-hidden="true">↗</span></a>
+          <p class="aside-note"><span class="lock" aria-hidden="true">◆</span> Only {{ post.author_name }} can edit this post.</p>
+        </div>
+      {% else %}
+        <div class="aside-card aside-card--locked">
+          <span class="aside-card__label">Edit access</span>
+          <p class="aside-card__heading">Read-only for you.</p>
+          {% if user.is_authenticated %}
+            <p>You’re signed in as <strong>{{ viewer_name }}</strong>. Only the author, <strong>{{ post.author_name }}</strong>, can edit this dispatch — so no edit button appears here, and the server refuses the request.</p>
+            <span class="locked-pill"><span class="lock" aria-hidden="true">◆</span> Author only · {{ post.author_name }}</span>
+          {% else %}
+            <p>Only the author, <strong>{{ post.author_name }}</strong>, can edit this dispatch. Everyone else is welcome to read.</p>
+            <p class="aside-card__prompt">Are you {{ post.author_name }}? Sign in to make changes.</p>
+            <a class="btn btn--outline-light btn--block" href="{% url 'blogs:login' %}?next={% url 'blogs:post_edit' post.pk %}">Author sign in</a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <a class="aside-back" href="{% url 'blogs:home' %}#dispatches"><span aria-hidden="true">←</span> All dispatches</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block meta_description %}Orbital Notebook — a personal field log by {{ author.name }} about Python, small builds, and quiet futures.{% endblock %}">
+  <meta name="theme-color" content="#141229">
+  <title>{% block title %}Orbital Notebook · a personal field log{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'blogs/img/favicon.svg' %}">
+  <link rel="preload" href="{% static 'blogs/fonts/Unbounded-var.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'blogs/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'blogs/css/motion.css' %}">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (calm || !("IntersectionObserver" in window)) return;
+      root.classList.add("js");
+      window.setTimeout(function () {
+        if (!window.__orbitalMotionReady) root.classList.remove("js");
+      }, 2500);
+    })();
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span>Fresh transmissions</span><span class="ticker__star">✦</span>
+        <span>Python field notes</span><span class="ticker__star">✦</span>
+        <span>Small-build diaries</span><span class="ticker__star">✦</span>
+        <span>Public · always open</span><span class="ticker__star">✦</span>
+        <span>Signal 001 — hello, world</span><span class="ticker__star">✦</span>
+      </div>
+      <div class="ticker__group">
+        <span>Fresh transmissions</span><span class="ticker__star">✦</span>
+        <span>Python field notes</span><span class="ticker__star">✦</span>
+        <span>Small-build diaries</span><span class="ticker__star">✦</span>
+        <span>Public · always open</span><span class="ticker__star">✦</span>
+        <span>Signal 001 — hello, world</span><span class="ticker__star">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand" href="{% url 'blogs:home' %}" aria-label="Orbital Notebook — home">
+        <svg class="brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="25" r="11.5" fill="#ff6b35"/>
+          <path d="M24 13.5a11.5 11.5 0 0 0 0 23Z" fill="#ffcf5c"/>
+          <ellipse cx="24" cy="25" rx="21" ry="6.5" fill="none" stroke="#f6edda" stroke-width="2" transform="rotate(-24 24 25)"/>
+          <circle cx="40.5" cy="13" r="2.5" fill="#7fe3d4"/>
+        </svg>
+        <span class="brand__text">
+          <span class="brand__name">Orbital Notebook</span>
+          <span class="brand__sub">Field log · vol. 01</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="site-nav__link" href="{% url 'blogs:home' %}#dispatches">Dispatches</a>
+        <a class="site-nav__link" href="{% url 'blogs:home' %}#about">About</a>
+      </nav>
+
+      <div class="site-header__actions">
+        {% if user.is_authenticated %}
+          <div class="viewer" title="Signed in as {{ viewer_name }}">
+            <span class="viewer__avatar" aria-hidden="true">{{ viewer_initial }}</span>
+            <span class="viewer__meta">
+              <span class="viewer__label">Signed in as</span>
+              <span class="viewer__name">{{ viewer_name }}</span>
+            </span>
+          </div>
+          <a class="btn btn--sun btn--sm" href="{% url 'blogs:post_new' %}">New post</a>
+          <form class="logout-form" action="{% url 'blogs:logout' %}" method="post">
+            {% csrf_token %}
+            <button class="btn btn--ghost btn--sm" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a class="site-nav__link site-nav__link--signin" href="{% url 'blogs:login' %}">Sign in</a>
+          <a class="btn btn--sun btn--sm" href="{% url 'blogs:post_new' %}">Write a post</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    {% if messages %}
+      <div class="flash-region shell" role="status" aria-live="polite">
+        {% for message in messages %}
+          <div class="flash flash--{{ message.tags|default:'info' }}">
+            <svg class="flash__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M7.5 12.4l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <a class="footer-brand" href="{% url 'blogs:home' %}" aria-label="Orbital Notebook — home">
+        <svg class="footer-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <circle cx="24" cy="25" r="11.5" fill="#ff6b35"/>
+          <path d="M24 13.5a11.5 11.5 0 0 0 0 23Z" fill="#ffcf5c"/>
+          <ellipse cx="24" cy="25" rx="21" ry="6.5" fill="none" stroke="#f6edda" stroke-width="2" transform="rotate(-24 24 25)"/>
+          <circle cx="40.5" cy="13" r="2.5" fill="#7fe3d4"/>
+        </svg>
+        <span>
+          <strong>Orbital Notebook</strong>
+          <small>{{ author.tagline }}</small>
+        </span>
+      </a>
+      <p class="site-footer__motto">“{{ author.motto }}”</p>
+      <div class="site-footer__meta">
+        <span>© {{ current_year }} {{ author.name }}</span>
+        <span>{{ author.location }} · {{ author.coordinates }}</span>
+      </div>
+    </div>
+  </footer>
+  <script src="{% static 'blogs/js/motion.js' %}" defer></script>
+</body>
+</html>

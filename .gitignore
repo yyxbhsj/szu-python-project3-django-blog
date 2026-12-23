@@ -1,0 +1,25 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local virtual environment
+.venv/
+venv/
+
+# Local database (recreate it with migrate + seed_demo)
+db.sqlite3
+db.sqlite3-journal
+
+# Local settings / secrets
+.env
+
+# Collected static files
+staticfiles/
+
+# Scratch files, logs and editor settings
+.tmp/
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

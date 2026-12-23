@@ -1,0 +1,129 @@
+{
+  "startedAt": "2026-12-23T10:25:35.043Z",
+  "checks": [
+    {
+      "name": "p1nutter logs in through the real sign-in form",
+      "passed": true,
+      "detail": "viewer=p1nutter"
+    },
+    {
+      "name": "the public homepage still has exactly two seeded posts after login",
+      "passed": true,
+      "detail": "cards=[\"A small radio, still listening\",\"Field notes from the orange hour\"]"
+    },
+    {
+      "name": "the owner edit form opens with the seeded post loaded",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the form preloads the existing title",
+      "passed": true,
+      "detail": "title=A small radio, still listening"
+    },
+    {
+      "name": "the form preloads the existing full text",
+      "passed": true,
+      "detail": "length=947"
+    },
+    {
+      "name": "saving the revision redirects to the same post (id 1)",
+      "passed": true,
+      "detail": "path=/posts/1/"
+    },
+    {
+      "name": "the same post now shows the revised title",
+      "passed": true,
+      "detail": "h1=A small radio, still listening — tuned in again"
+    },
+    {
+      "name": "the revised body text is shown in full",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "a saved-edit confirmation is shown on the response",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "the author still owns the edited post and keeps the Edit control",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "after reload the revised title and text are still in the database",
+      "passed": true,
+      "detail": "h1=A small radio, still listening — tuned in again"
+    },
+    {
+      "name": "the homepage still lists exactly two posts, with the revised title in place",
+      "passed": true,
+      "detail": "cards=[\"A small radio, still listening — tuned in again\",\"Field notes from the orange hour\"]"
+    },
+    {
+      "name": "the edit form is preloaded with the revised text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "restoring the original title and text succeeds",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "reload confirms the original title/text are back (no evidence modification left)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Log out returns to the public homepage as a guest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught JavaScript exceptions during the edit-and-restore run",
+      "passed": true,
+      "detail": "0 exceptions"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "01-edit-form-prefilled.png",
+      "width": 1425,
+      "height": 1334,
+      "scrollWidth": 1425,
+      "scrollHeight": 1334,
+      "bytes": 809045
+    },
+    {
+      "name": "02-author-saved-edit.png",
+      "width": 1425,
+      "height": 1862,
+      "scrollWidth": 1425,
+      "scrollHeight": 1862,
+      "bytes": 604523
+    },
+    {
+      "name": "03-author-reloaded-revision.png",
+      "width": 1425,
+      "height": 1862,
+      "scrollWidth": 1425,
+      "scrollHeight": 1862,
+      "bytes": 600067
+    }
+  ],
+  "original": {
+    "postId": 1,
+    "title": "A small radio, still listening",
+    "textLength": 947,
+    "text": "Last week I opened the old radio on my desk. It is a plain beige box from before I was born, and it still hisses when I turn the dial. I meant to fix it. Instead I spent an evening listening to the space between stations.\n\nThat hiss made me think about the first lines of Python I ever wrote. Both felt like looking for a signal in static: try something, watch what comes back, adjust. A loop that finally prints the right list is a little like finding a clear voice on the dial.\n\nNow I am learning to build small web things. Nothing grand yet — a page that remembers a note, a button that answers, a tiny program that makes an ordinary afternoon feel a bit larger. I do not always know what I am doing, but I have stopped waiting to feel ready.\n\nSo this notebook is my logbook. Field notes from learning Python, from half-finished projects, and from the quiet future already arriving around us. If you are listening too: welcome to the frequency."
+  },
+  "revised": {
+    "postId": 1,
+    "title": "A small radio, still listening — tuned in again",
+    "textLength": 1048
+  },
+  "exceptions": [],
+  "finishedAt": "2026-12-23T10:25:47.256Z"
+}

@@ -1,0 +1,433 @@
+/* ==========================================================================
+   Orbital Notebook · motion layer
+   Loaded after style.css. Every hiding rule is gated behind html.js, which is
+   only present while JavaScript motion is available and welcome.
+   ========================================================================== */
+
+:root {
+  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --motion-reveal: 118ms;
+}
+
+/* Soft cross-document fade where the browser supports View Transitions. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* --- Reading-progress rail ------------------------------------------------ */
+.scroll-progress {
+  display: none;
+}
+html.js .scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 3000;
+  display: block;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ff6b35 0%, #ffce55 52%, #7fe3d4 100%);
+  box-shadow: 0 0 16px rgba(255, 107, 53, 0.6);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  will-change: transform;
+}
+
+/* --- Scroll-triggered reveals -------------------------------------------- */
+@keyframes on-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 38px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+html.js [data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 0.72s var(--motion-ease)
+      calc(var(--reveal-delay, 0ms) + var(--reveal-order, 0) * var(--motion-reveal)),
+    transform 0.98s var(--motion-ease)
+      calc(var(--reveal-delay, 0ms) + var(--reveal-order, 0) * var(--motion-reveal));
+  will-change: opacity, transform;
+}
+
+/* The three dispatch cells (and the invite card) enter from the right. */
+html.js [data-reveal="right"] {
+  transform: translate3d(clamp(76px, 9vw, 150px), 12px, 0) rotate(1.4deg);
+}
+html.js [data-reveal="left"] {
+  transform: translate3d(clamp(-110px, -9vw, -64px), 10px, 0) rotate(-1.2deg);
+}
+html.js [data-reveal="up"] {
+  transform: translate3d(0, 40px, 0);
+}
+html.js [data-reveal="panel"] {
+  transform: translate3d(0, 64px, 0) scale(0.965) rotate(-0.5deg);
+}
+html.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* Small secondary details arrive just after their parent panel. */
+html.js .about__panel[data-reveal].is-revealed .topic {
+  animation: on-topic-pop 0.62s var(--motion-spring) both;
+}
+html.js .about__panel[data-reveal].is-revealed .topic:nth-child(1) {
+  animation-delay: 0.38s;
+}
+html.js .about__panel[data-reveal].is-revealed .topic:nth-child(2) {
+  animation-delay: 0.46s;
+}
+html.js .about__panel[data-reveal].is-revealed .topic:nth-child(3) {
+  animation-delay: 0.54s;
+}
+html.js .about__panel[data-reveal].is-revealed .topic:nth-child(4) {
+  animation-delay: 0.62s;
+}
+
+@keyframes on-topic-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.72);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Inside the About panel: the portrait settles in and the orbits drift. */
+html.js .about__panel.is-revealed .about__portrait {
+  animation: on-portrait-in 1s var(--motion-ease) 0.21s both;
+}
+@keyframes on-portrait-in {
+  from {
+    opacity: 0;
+    transform: scale(0.72) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+html.js .about__panel.is-revealed .about__ring--a {
+  animation: on-ring-a 52s linear infinite;
+}
+html.js .about__panel.is-revealed .about__ring--b {
+  animation: on-ring-b 68s linear infinite;
+}
+@keyframes on-ring-a {
+  from {
+    transform: rotate(-23deg);
+  }
+  to {
+    transform: rotate(337deg);
+  }
+}
+@keyframes on-ring-b {
+  from {
+    transform: rotate(19deg);
+  }
+  to {
+    transform: rotate(-341deg);
+  }
+}
+
+/* --- Homepage hero: an opening sequence on load --------------------------- */
+@keyframes on-hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes on-hero-art-in {
+  from {
+    opacity: 0;
+    transform: translate3d(72px, 16px, 0) rotate(1.8deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes on-orbit-float {
+  from {
+    transform: translate3d(0, -7px, 0);
+  }
+  to {
+    transform: translate3d(0, 8px, 0);
+  }
+}
+@keyframes on-dot-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    text-shadow: none;
+  }
+  50% {
+    transform: scale(1.28) translateY(-3px);
+    text-shadow: 0 0 24px rgba(255, 107, 53, 0.9);
+  }
+}
+@keyframes on-stars-breathe {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0.9;
+  }
+}
+
+html.js .page-home .hero__copy > * {
+  animation: on-hero-rise 0.95s var(--motion-ease) both;
+}
+html.js .page-home .hero__copy > *:nth-child(1) {
+  animation-delay: 0.06s;
+}
+html.js .page-home .hero__copy > *:nth-child(2) {
+  animation-delay: 0.14s;
+}
+html.js .page-home .hero__copy > *:nth-child(3) {
+  animation-delay: 0.27s;
+}
+html.js .page-home .hero__copy > *:nth-child(4) {
+  animation-delay: 0.38s;
+}
+html.js .page-home .hero__copy > *:nth-child(5) {
+  animation-delay: 0.49s;
+}
+html.js .page-home .hero__art {
+  animation: on-hero-art-in 1.18s var(--motion-ease) 0.2s both;
+}
+html.js .page-home .orbit-scene__svg {
+  animation: on-orbit-float 7.5s ease-in-out 1.4s infinite alternate;
+}
+html.js .page-home .hero__dot {
+  display: inline-block;
+  animation: on-dot-pulse 3.4s ease-in-out 1.5s infinite;
+}
+html.js .page-home .hero__stars {
+  animation: on-stars-breathe 9s ease-in-out infinite alternate;
+}
+
+/* --- Inner pages: an entrance for each kind of dispatch ------------------- */
+@keyframes on-paper-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) rotate(0.7deg) scale(0.982);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes on-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) rotate(0.8deg) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes on-aside-in {
+  from {
+    opacity: 0;
+    transform: translate3d(30px, 18px, 0) rotate(0.8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes on-code-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-54px, 16px, 0) rotate(-2deg) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Dispatch detail */
+html.js .page-detail .detail-hero__inner > * {
+  animation: on-hero-rise 0.82s var(--motion-ease) both;
+}
+html.js .page-detail .detail-hero__inner > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+html.js .page-detail .detail-hero__inner > *:nth-child(2) {
+  animation-delay: 0.12s;
+}
+html.js .page-detail .detail-hero__inner > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+html.js .page-detail .detail-hero__inner > *:nth-child(4) {
+  animation-delay: 0.32s;
+}
+html.js .page-detail .paper {
+  animation: on-paper-in 0.95s var(--motion-ease) 0.24s both;
+}
+html.js .page-detail .detail-aside > * {
+  animation: on-aside-in 0.82s var(--motion-ease) both;
+}
+html.js .page-detail .detail-aside > *:nth-child(1) {
+  animation-delay: 0.36s;
+}
+html.js .page-detail .detail-aside > *:nth-child(2) {
+  animation-delay: 0.48s;
+}
+html.js .page-detail .detail-aside > *:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+/* Compose / edit */
+html.js .page-compose .compose__intro > * {
+  animation: on-hero-rise 0.86s var(--motion-ease) both;
+}
+html.js .page-compose .compose__intro > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+html.js .page-compose .compose__intro > *:nth-child(2) {
+  animation-delay: 0.13s;
+}
+html.js .page-compose .compose__intro > *:nth-child(3) {
+  animation-delay: 0.21s;
+}
+html.js .page-compose .compose__intro > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+html.js .page-compose .compose__intro > *:nth-child(5) {
+  animation-delay: 0.4s;
+}
+html.js .page-compose .form-card {
+  animation: on-card-in 1s var(--motion-ease) 0.16s both;
+}
+
+/* Sign in / create account */
+html.js .page-auth .auth__intro > * {
+  animation: on-hero-rise 0.86s var(--motion-ease) both;
+}
+html.js .page-auth .auth__intro > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+html.js .page-auth .auth__intro > *:nth-child(2) {
+  animation-delay: 0.13s;
+}
+html.js .page-auth .auth__intro > *:nth-child(3) {
+  animation-delay: 0.22s;
+}
+html.js .page-auth .auth__intro > *:nth-child(4) {
+  animation-delay: 0.38s;
+}
+html.js .page-auth .form-card {
+  animation: on-card-in 1s var(--motion-ease) 0.16s both;
+}
+
+/* Refused edit (403) */
+html.js .page-error .error-page__inner > * {
+  animation: on-hero-rise 0.82s var(--motion-ease) both;
+}
+html.js .page-error .error-page__code {
+  animation: on-code-in 0.95s var(--motion-ease) both;
+}
+html.js .page-error .error-page__inner > *:nth-child(1) {
+  animation-delay: 0.04s;
+}
+html.js .page-error .error-page__inner > *:nth-child(2) {
+  animation-delay: 0.16s;
+}
+html.js .page-error .error-page__inner > *:nth-child(3) {
+  animation-delay: 0.24s;
+}
+html.js .page-error .error-page__inner > *:nth-child(4) {
+  animation-delay: 0.32s;
+}
+html.js .page-error .error-page__inner > *:nth-child(5) {
+  animation-delay: 0.42s;
+}
+html.js .page-error .error-page__inner > *:nth-child(6) {
+  animation-delay: 0.52s;
+}
+html.js .page-error .error-page__inner > *:nth-child(7) {
+  animation-delay: 0.62s;
+}
+
+/* --- Calm mode and print -------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html.js .scroll-progress,
+  .scroll-progress {
+    display: none !important;
+  }
+  [data-reveal],
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html.js .hero__copy > *,
+  html.js .hero__art,
+  html.js .hero__dot,
+  html.js .orbit-scene__svg,
+  html.js .hero__stars,
+  html.js .page-detail .detail-hero__inner > *,
+  html.js .page-detail .paper,
+  html.js .page-detail .detail-aside > *,
+  html.js .page-compose .compose__intro > *,
+  html.js .page-compose .form-card,
+  html.js .page-auth .auth__intro > *,
+  html.js .page-auth .form-card,
+  html.js .page-error .error-page__inner > *,
+  html.js .page-error .error-page__code,
+  html.js .about__panel .about__portrait,
+  html.js .about__panel .topic,
+  html.js .about__panel .about__ring {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html.js .about__ring--a {
+    transform: rotate(-23deg) !important;
+  }
+  html.js .about__ring--b {
+    transform: rotate(19deg) !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+@media print {
+  .scroll-progress {
+    display: none !important;
+  }
+  [data-reveal],
+  html.js [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  html.js * {
+    animation: none !important;
+  }
+}

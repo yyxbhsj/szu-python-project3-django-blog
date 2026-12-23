@@ -1,0 +1,74 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Edit “{{ post.title }}” · Orbital Notebook{% endblock %}
+{% block body_class %}page-compose page-edit{% endblock %}
+
+{% block content %}
+<section class="compose">
+  <div class="compose__stars" aria-hidden="true"></div>
+  <div class="shell compose__inner">
+    <a class="back-link" href="{{ post.get_absolute_url }}"><span aria-hidden="true">←</span> Back to the dispatch</a>
+    <div class="compose__grid">
+      <div class="compose__intro">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__spark" aria-hidden="true">✦</span> Update a transmission</p>
+        <h1 class="compose__title">Revise your <em>dispatch.</em></h1>
+        <p class="compose__lede">A small change can make the signal clearer. The form below is already loaded with your published title and text.</p>
+        <ol class="compose__steps">
+          <li><span class="step-no">01</span><div><strong>Edit the words</strong><p>Rewrite the title, the story, or both. Nothing is public until you save.</p></div></li>
+          <li><span class="step-no">02</span><div><strong>Save the changes</strong><p>This updates the same dispatch in place — no duplicate is created.</p></div></li>
+          <li><span class="step-no">03</span><div><strong>Check the record</strong><p>You’ll land back on the post, which now shows your updated words.</p></div></li>
+        </ol>
+        <div class="compose__note compose__note--owner">
+          <span class="compose__note-mark" aria-hidden="true">◆</span>
+          <p><strong>Author check passed.</strong> You’re editing as {{ viewer_name }}, the owner of this dispatch.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-card__head">
+          <span class="form-card__file">Editing dispatch {{ post.pk|stringformat:"03d" }}</span>
+          <span class="stamp stamp--light">In sync</span>
+        </div>
+        <div class="form-card__body">
+          <p class="form-card__original">
+            <span>Original title</span>
+            <strong>{{ post.title }}</strong>
+          </p>
+          {% if form.non_field_errors %}
+            <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+          {% endif %}
+          <form method="post" class="post-form" action="">
+            {% csrf_token %}
+            <div class="field-group{% if form.title.errors %} field-group--error{% endif %}">
+              <div class="field-label-row">
+                <label for="{{ form.title.id_for_label }}">{{ form.title.label }}</label>
+                <span class="field-count">Required</span>
+              </div>
+              {{ form.title }}
+              {% for error in form.title.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+              <p class="field-help">{{ form.title.help_text }}</p>
+            </div>
+            <div class="field-group{% if form.text.errors %} field-group--error{% endif %}">
+              <div class="field-label-row">
+                <label for="{{ form.text.id_for_label }}">{{ form.text.label }}</label>
+                <span class="field-count">Required</span>
+              </div>
+              {{ form.text }}
+              {% for error in form.text.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+              <p class="field-help">{{ form.text.help_text }}</p>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn--sun btn--lg" type="submit">Save changes <span aria-hidden="true">↗</span></button>
+              <a class="btn btn--paper-ghost btn--lg" href="{{ post.get_absolute_url }}">Cancel</a>
+            </div>
+          </form>
+        </div>
+        <div class="form-card__foot">
+          <span>Author: <strong>{{ viewer_name }}</strong> · verified owner</span>
+          <span>Updating in place</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

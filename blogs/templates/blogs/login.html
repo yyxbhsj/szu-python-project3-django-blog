@@ -1,0 +1,76 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Sign in · Orbital Notebook{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth">
+  <div class="auth__stars" aria-hidden="true"></div>
+  <div class="shell auth__grid">
+    <div class="auth__intro">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__spark" aria-hidden="true">✦</span> Member frequency</p>
+      <h1 class="auth__title">Welcome <em>back</em> to the notebook.</h1>
+      <p class="auth__lede">Sign in to send a new dispatch or revise the ones you already wrote. Reading never needs an account.</p>
+      <div class="auth__illustration" aria-hidden="true">
+        <span class="auth__orbit auth__orbit--one"></span>
+        <span class="auth__orbit auth__orbit--two"></span>
+        <span class="auth__sun"></span>
+        <span class="auth__sat"></span>
+        <span class="auth__coords">{{ author.coordinates }} · Signal public</span>
+      </div>
+    </div>
+
+    <div class="form-card form-card--auth">
+      <div class="form-card__head">
+        <span class="form-card__file">Logbook access</span>
+        <span class="stamp stamp--light">Sign in</span>
+      </div>
+      <div class="form-card__body">
+        <h2 class="form-card__title">Identify your call sign.</h2>
+        <p class="form-card__sub">Use the username and password of your notebook account.</p>
+        {% if form.non_field_errors %}
+          <div class="form-errors" role="alert">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+        <form method="post" class="post-form" action="">
+          {% csrf_token %}
+          <div class="field-group{% if form.username.errors %} field-group--error{% endif %}">
+            <div class="field-label-row">
+              <label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>
+              <span class="field-count">Required</span>
+            </div>
+            {{ form.username }}
+            {% for error in form.username.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <div class="field-group{% if form.password.errors %} field-group--error{% endif %}">
+            <div class="field-label-row">
+              <label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>
+              <span class="field-count">Required</span>
+            </div>
+            {{ form.password }}
+            {% for error in form.password.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+          </div>
+          <button class="btn btn--sun btn--lg btn--block" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </form>
+
+        <details class="demo-drawer">
+          <summary><span class="demo-drawer__dot" aria-hidden="true"></span> Demo accounts for this local build</summary>
+          <div class="demo-drawer__body">
+            <p><strong>p1nutter</strong> — author of both dispatches. Can publish and edit their own posts.</p>
+            <p><strong>Kai Chen</strong> — a second member. Can publish and edit his own posts, but editing p1nutter’s is refused.</p>
+            <p><strong>admin</strong> — superuser, for the Django admin site.</p>
+            <p class="demo-drawer__creds"><span>p1nutter / orbital-demo-2026</span><span>kai / orbital-demo-2026</span><span>admin / orbital-admin-2026</span></p>
+          </div>
+        </details>
+
+        <p class="form-switch">New to the notebook? <a href="{% url 'blogs:signup' %}">Create an account</a></p>
+      </div>
+      <div class="form-card__foot">
+        <span>No account? Guests can still read every dispatch.</span>
+        <a href="{% url 'blogs:home' %}">Back to the log</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

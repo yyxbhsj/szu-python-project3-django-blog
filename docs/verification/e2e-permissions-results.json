@@ -1,0 +1,425 @@
+{
+  "startedAt": "2026-12-20T12:10:41.304Z",
+  "runTag": "MXVT15I0",
+  "checks": [
+    {
+      "name": "guest: homepage is public and shows exactly the two seeded posts",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest: homepage introduces p1nutter and contains no old Mina identity",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest: signed-out header offers Sign in / Write a post, never Log out",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest: full post is public and the signed-out reader is told it is read-only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest: GET /posts/new/ is redirected to sign-in with the next destination remembered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest: GET /posts/1/edit/ is redirected to sign-in with the next destination remembered",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: login form is served",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: real login succeeds and the header identifies the author",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: New post form opens with empty title/text and its own CSRF-protected POST form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: publishing creates a new post and redirects to its detail page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: the new post records p1nutter as owner and shows the Edit control only to them",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: saved title and full multi-paragraph text survive the redirect",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: clicking Edit loads the existing title and full text into the edit form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: Save changes updates the SAME post URL with no duplicate and shows the revised title/text",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: a saved-edit confirmation is shown",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: reloading the page proves the edit and ownership persisted in the database",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: homepage lists the newly published post once, newest first, under its revised title",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: the visible Log out button posts the logout form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "p1nutter: logout returns home as a guest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest after author logout: the revised post is readable in full but has no Edit link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "kai: login form is served",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: a separate real login succeeds as a different signed-in account",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: can read p1nutter's post but sees Read-only, no Edit link and no owner card",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: typing the author's edit URL directly is refused with HTTP 403 and no edit form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: a CSRF-valid POST directly to p1nutter's edit URL is still refused with HTTP 403 and the same owner-check page",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: after the forged POST the saved title and text are untouched (nothing was written)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: the ordinary New post form is available to a signed-in non-owner account",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: publishes their own post and becomes its owner",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: opening the edit form for their OWN post is allowed and prefilled",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: saves an in-place edit to their own post, proving only cross-owner editing is forbidden",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: the visible Log out button posts the logout form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Kai Chen: logout returns home as a guest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "guest: both newly saved posts are visible among all public posts, newest first",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: login form is served",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: superuser login reaches Django's customised admin index",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: the admin changelist shows posts owned by every author",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: the admin change form can open p1nutter's post for site management",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: the public-facing edit view still enforces owner-only editing (Site Admin is not p1nutter)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: on the public post page, Site Admin sees the same read-only card and no Edit link",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: the visible Log out button posts the logout form",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "admin: logout returns home as a guest",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "browser: no uncaught JavaScript exceptions during the complete role walk-through",
+      "passed": true,
+      "detail": "0 exceptions"
+    }
+  ],
+  "created": [
+    {
+      "id": 5,
+      "owner": "p1nutter",
+      "title": "ORBIT-E2E MXVT15I0 revised author title"
+    },
+    {
+      "id": 6,
+      "owner": "Kai Chen",
+      "title": "ORBIT-E2E-KAI MXVT15I0 revised title"
+    }
+  ],
+  "pages": {
+    "01-guest-home": {
+      "status": 200,
+      "path": "/",
+      "h1": "Hi, I’m p1nutter.",
+      "viewer": null,
+      "cardTitles": [
+        "A small radio, still listening",
+        "Field notes from the orange hour"
+      ]
+    },
+    "02-guest-detail": {
+      "status": 200,
+      "path": "/posts/1/",
+      "h1": "A small radio, still listening",
+      "viewer": null,
+      "ownerCard": false,
+      "lockedCard": true,
+      "ownerEditLinks": []
+    },
+    "03-guest-new-redirect": {
+      "status": 200,
+      "url": "http://127.0.0.1:8000/accounts/login/?next=/posts/new/"
+    },
+    "04-guest-edit-redirect": {
+      "status": 200,
+      "url": "http://127.0.0.1:8000/accounts/login/?next=/posts/1/edit/"
+    },
+    "05-author-login": {
+      "status": 200,
+      "path": "/",
+      "viewer": "p1nutter"
+    },
+    "06-author-created": {
+      "status": 200,
+      "path": "/posts/5/",
+      "h1": "ORBIT-E2E MXVT15I0 original author title",
+      "viewer": "p1nutter",
+      "ownerCard": true,
+      "ownerEditLinks": [
+        "/posts/5/edit/"
+      ]
+    },
+    "07-author-edit-prefill": {
+      "status": 200,
+      "path": "/posts/5/edit/",
+      "titleValue": "ORBIT-E2E MXVT15I0 original author title",
+      "textMatches": true,
+      "ownerNote": true
+    },
+    "08-author-saved-edit": {
+      "status": 200,
+      "path": "/posts/5/",
+      "h1": "ORBIT-E2E MXVT15I0 revised author title",
+      "ownerCard": true,
+      "ownerEditLinks": [
+        "/posts/5/edit/"
+      ]
+    },
+    "08b-author-saved-edit-flash": {
+      "hasSavedMessage": true
+    },
+    "09-author-reload": {
+      "status": 200,
+      "h1": "ORBIT-E2E MXVT15I0 revised author title",
+      "persists": true
+    },
+    "10-author-home": {
+      "status": 200,
+      "cardTitles": [
+        "ORBIT-E2E MXVT15I0 revised author title",
+        "A small radio, still listening",
+        "Field notes from the orange hour"
+      ]
+    },
+    "after-logout-p1nutter": {
+      "status": 200,
+      "path": "/",
+      "viewer": null,
+      "logoutForm": false
+    },
+    "11-guest-after-author-edit": {
+      "status": 200,
+      "h1": "ORBIT-E2E MXVT15I0 revised author title",
+      "ownerCard": false,
+      "lockedCard": true
+    },
+    "12-kai-login": {
+      "status": 200,
+      "path": "/",
+      "viewer": "Kai Chen"
+    },
+    "13-kai-detail-readonly": {
+      "status": 200,
+      "h1": "ORBIT-E2E MXVT15I0 revised author title",
+      "viewer": "Kai Chen",
+      "ownerCard": false,
+      "lockedCard": true,
+      "ownerEditLinks": [],
+      "text": true
+    },
+    "14-kai-direct-get-refused": {
+      "status": 403,
+      "path": "/posts/5/edit/",
+      "h1": "This dispatch isn’t yours to edit.",
+      "hasForm": false
+    },
+    "15-kai-forged-post-refused": {
+      "status": 403,
+      "path": "/posts/5/edit/",
+      "csrfCookiePresent": true,
+      "responseTitle": "403 · Transmission refused · Orbital Notebook",
+      "responseH1": "This dispatch isn’t yours to edit.",
+      "refused": true,
+      "savedMessageAbsent": true,
+      "pageTitleAbsent": true
+    },
+    "16-kai-forged-post-database-effect": {
+      "status": 200,
+      "h1": "ORBIT-E2E MXVT15I0 revised author title",
+      "hackedTitlePresent": false,
+      "hackedTextPresent": false,
+      "originalTextStillPresent": true
+    },
+    "17-kai-own-post-created": {
+      "status": 200,
+      "path": "/posts/6/",
+      "h1": "ORBIT-E2E-KAI MXVT15I0 original title",
+      "viewer": "Kai Chen",
+      "ownerCard": true,
+      "ownerEditLinks": [
+        "/posts/6/edit/"
+      ]
+    },
+    "18-kai-own-post-edited": {
+      "status": 200,
+      "path": "/posts/6/",
+      "h1": "ORBIT-E2E-KAI MXVT15I0 revised title",
+      "ownerCard": true
+    },
+    "after-logout-Kai Chen": {
+      "status": 200,
+      "path": "/",
+      "viewer": null,
+      "logoutForm": false
+    },
+    "19-guest-home-with-temp-posts": {
+      "status": 200,
+      "cardTitles": [
+        "ORBIT-E2E-KAI MXVT15I0 revised title",
+        "ORBIT-E2E MXVT15I0 revised author title",
+        "A small radio, still listening",
+        "Field notes from the orange hour"
+      ]
+    },
+    "20-admin-login": {
+      "status": 200,
+      "path": "/admin/",
+      "title": "Mission control | Orbital Notebook HQ",
+      "bodyHasSiteAdmin": false
+    },
+    "21-admin-changelist": {
+      "status": 200,
+      "path": "/admin/blogs/blogpost/",
+      "listsAuthorPost": true,
+      "listsKaiPost": true
+    },
+    "22-admin-changeform": {
+      "status": 200,
+      "path": "/admin/blogs/blogpost/5/change/",
+      "titleValue": "ORBIT-E2E MXVT15I0 revised author title"
+    },
+    "23-admin-public-view-refused": {
+      "status": 403,
+      "path": "/posts/5/edit/",
+      "h1": "This dispatch isn’t yours to edit.",
+      "viewer": "Site Admin",
+      "hasForm": false
+    },
+    "24-admin-detail-readonly": {
+      "status": 200,
+      "h1": "ORBIT-E2E MXVT15I0 revised author title",
+      "viewer": "Site Admin",
+      "ownerCard": false,
+      "lockedCard": true,
+      "ownerEditLinks": []
+    },
+    "after-logout-admin": {
+      "status": 200,
+      "path": "/",
+      "viewer": null,
+      "logoutForm": false
+    }
+  },
+  "exceptions": [],
+  "consoleErrors": [],
+  "finishedAt": "2026-12-20T12:10:53.357Z"
+}

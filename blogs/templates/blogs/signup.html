@@ -1,0 +1,58 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Create an account · Orbital Notebook{% endblock %}
+{% block body_class %}page-auth{% endblock %}
+
+{% block content %}
+<section class="auth">
+  <div class="auth__stars" aria-hidden="true"></div>
+  <div class="shell auth__grid">
+    <div class="auth__intro">
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__spark" aria-hidden="true">✦</span> Join the frequency</p>
+      <h1 class="auth__title">Your own corner <em>of the log.</em></h1>
+      <p class="auth__lede">Create a notebook account to publish dispatches of your own and edit the ones you’ve written. Reading stays open to everyone.</p>
+      <div class="auth__illustration" aria-hidden="true">
+        <span class="auth__orbit auth__orbit--one"></span>
+        <span class="auth__orbit auth__orbit--two"></span>
+        <span class="auth__sun"></span>
+        <span class="auth__sat"></span>
+        <span class="auth__coords">{{ author.coordinates }} · Signal public</span>
+      </div>
+    </div>
+
+    <div class="form-card form-card--auth">
+      <div class="form-card__head">
+        <span class="form-card__file">New logbook</span>
+        <span class="stamp stamp--light">Sign up</span>
+      </div>
+      <div class="form-card__body">
+        <h2 class="form-card__title">Pick your call sign.</h2>
+        <p class="form-card__sub">Your first and last name will appear as the author on your dispatches.</p>
+        {% if form.non_field_errors %}
+          <div class="form-errors" role="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <form method="post" class="post-form" action="" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="field-group{% if field.errors %} field-group--error{% endif %}">
+              <div class="field-label-row">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {% if field.field.required %}<span class="field-count">Required</span>{% endif %}
+              </div>
+              {{ field }}
+              {% for error in field.errors %}<p class="field-error" role="alert">{{ error }}</p>{% endfor %}
+              {% if field.help_text %}<div class="field-help field-help--list">{{ field.help_text|safe }}</div>{% endif %}
+            </div>
+          {% endfor %}
+          <button class="btn btn--sun btn--lg btn--block" type="submit">Create my account <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="form-switch">Already have an account? <a href="{% url 'blogs:login' %}">Sign in</a></p>
+      </div>
+      <div class="form-card__foot">
+        <span>New accounts are ordinary members — not staff.</span>
+        <a href="{% url 'blogs:home' %}">Back to the log</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
