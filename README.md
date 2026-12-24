@@ -25,10 +25,12 @@ sun, orbit rings and retro display typography. The author is **p1nutter**.
   author edit/reload/restore run. The human-readable version with every
   expected message is [`docs/权限自测与复现说明.md`](docs/权限自测与复现说明.md).
 
-In the report, red text marks the parts designed, implemented, tested and
-written by the student on top of the course requirements. The template's
-cover, section names, quoted requirements, grading page and references remain
-black.
+In the report, all regular text and every section/subsection heading are
+black. Red is reserved for selective highlights of the key mechanisms in the
+student's own implementation: the ownership check, the separate create/edit
+paths, the critical lines of code and the main verification results. The
+template's cover, section names, quoted requirements, grading page and
+references remain black.
 
 ## Screenshots from the running site
 
@@ -220,7 +222,7 @@ bundled `.woff2` fonts and generated textures). No CDN is required at runtime.
 Blog/
 ├─ manage.py
 ├─ requirements.txt
-├─ 实验报告_Django个人博客_游鸿华.pdf   # final report (red = own implementation)
+├─ 实验报告_Django个人博客_游鸿华.pdf   # final report (red highlights key implementation only)
 ├─ report_overleaf.zip               # Overleaf-ready LaTeX source + figures
 ├─ report/
 │  ├─ main.tex                       # complete XeLaTeX report source

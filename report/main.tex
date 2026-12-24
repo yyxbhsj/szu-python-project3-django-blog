@@ -4,7 +4,7 @@
 % 模板来源：https://github.com/ChaoFan996/Experiment-Report-Template-SZU
 % Produced by: Chao Fan and Kewei Ou, AI School of SZU
 % 说明：封面、五个英文节名和最后的批阅页沿用模板；报告正文为本项目所写。
-%       红色文字为本人在课程要求基础上自主设计、编码、调试和验证的内容。
+%       常规正文与标题均为黑色；仅以深红色突出本人实现中的关键代码、机制和验证点。
 % ============================================================
 
 \documentclass[a4paper,12pt]{article}
@@ -52,21 +52,26 @@
 \titlespacing*{\section}{0pt}{9pt plus 2pt minus 2pt}{6pt}
 \titlespacing*{\subsection}{0pt}{7pt plus 1pt minus 1pt}{3pt}
 
-% 本人实现部分专用红色（打印和屏幕上均清晰可见）
+% 关键实现强调色（只标短句、关键代码或验证点；标题与正文保持黑色）
 \definecolor{ownedred}{HTML}{C62828}
-\newenvironment{owned}{\color{ownedred}}{}
+\definecolor{diagramblue}{HTML}{24476B}
+\newcommand{\key}[1]{\textcolor{ownedred}{\textbf{#1}}}
+\newcommand{\keytt}[1]{{\ttfamily\color{ownedred}#1}}
+% 保留环境以维持源码结构，但不给整个区块着色。
+\newenvironment{owned}{}{}
 \captionsetup{font=small,labelfont=bf}
 \setlength{\emergencystretch}{3em}
 \setlength{\parskip}{1.4pt}
 \sloppy
 
-% 本报告中 = 本人编写 = 的代码一律以红色排版
+% 代码默认黑色；仅用 @@...@@ 包住的关键实现片段标红。
 \lstdefinestyle{ownedcode}{
   language=Python,
-  basicstyle=\ttfamily\scriptsize\color{ownedred},
-  keywordstyle=\color{ownedred}\bfseries,
-  commentstyle=\color{ownedred!85!black}\itshape,
-  stringstyle=\color{ownedred!80!black},
+  basicstyle=\ttfamily\scriptsize\color{black},
+  keywordstyle=\bfseries,
+  commentstyle=\color{black!66}\itshape,
+  stringstyle=\color{black!82},
+  moredelim=[is][\color{ownedred}\bfseries]{@@}{@@},
   columns=fullflexible,
   keepspaces=true,
   breaklines=true,
@@ -74,8 +79,8 @@
   showstringspaces=false,
   numbers=none,
   frame=single,
-  rulecolor=\color{ownedred!45},
-  backgroundcolor=\color{ownedred!3},
+  rulecolor=\color{black!30},
+  backgroundcolor=\color{black!2},
   xleftmargin=8pt,
   xrightmargin=2pt,
   aboveskip=4pt,
@@ -130,12 +135,12 @@
 % ============================================================
 % 正文：颜色约定 + Objectives
 % ============================================================
-\noindent\fcolorbox{ownedred}{ownedred!4}{%
+\noindent\fcolorbox{black!28}{black!3}{%
   \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{%
-    \small\color{ownedred}%
-    \textbf{颜色约定：}本报告用\textbf{红色}排印本人在课程要求基础上自主设计、编码、调试、测试和撰写的部分；
-    黑色用于模板与课程给出的固定文字、任务要求、封面信息、章节标题、批阅页和引用文献。
-    模板原有封面、五个英文节名和最后的批阅页均保留。}}
+    \small
+    \textbf{颜色约定：}本报告以黑色为常规文字，所有章节标题均为黑色；
+    仅用\key{红色}标出本人在实现与验证中需要强调的关键机制、代码片段和结论，不再整段着色。
+    模板原有封面、五个英文节名、批阅页与引用文献均保留。}}
 
 \section{Objectives}
 
@@ -156,9 +161,9 @@
 本项目的目标不是只让页面“看起来像一个博客”，而是让数据、身份与权限在每一次真实请求中都成立。
 我在课程要求之上给自己设定了五项验收目标：
 \begin{enumerate}[leftmargin=1.8em,itemsep=0pt,topsep=2pt]
-  \item \textbf{数据完整：}两篇初始文章由可重复执行的命令写入，日期由服务器生成并按新到旧稳定排序；
-  \item \textbf{两套独立的作者表单：}New post 与 Edit post 各自拥有表单类、URL、视图和模板；前者只新建并写入当前用户，后者只更新同一条记录；
-  \item \textbf{权限以服务器为准：}未登录用户不能新增或编辑；只有 \texttt{post.owner} 才能进入编辑处理；模板隐藏按钮只是辅助，伪造 POST 也必须被拒绝；
+  \item \textbf{数据完整：}两篇初始文章由可重复执行的命令写入，日期由服务器生成并按\key{新到旧稳定排序}；
+  \item \textbf{两套独立的作者表单：}New post 与 Edit post 各自拥有表单类、URL、视图和模板；前者\key{只新建并写入当前用户}，后者\key{只更新同一条记录}；
+  \item \textbf{权限以服务器为准：}未登录用户不能新增或编辑；只有 \texttt{post.owner} 才能进入编辑处理；模板隐藏按钮只是辅助，\key{伪造 POST 也必须被拒绝}；
   \item \textbf{形成完整作品：}采用复古未来主义的 “Orbital Notebook” 视觉与响应式布局，加入滚动触发的过渡动画，并在不支持动效或禁用 JavaScript 时仍完整可读、可操作；
   \item \textbf{可复现、可验证：}源码、依赖和 README 自足；自动化测试、真实 Chrome 多身份流程、动效检查与作者编辑证据全部通过，并能还原演示数据。
 \end{enumerate}
@@ -192,29 +197,29 @@
 & \texttt{persona.py} 统一存 p1nutter 的显示名、简介、头像字母与主题；\texttt{home()} 用 \texttt{select\_related("owner")} 取全部文章，模板显示首屏介绍、标题、日期与摘要
 & 图~\ref{fig:home}、图~\ref{fig:motion}，游客 Chrome 检查\\
 BlogPost 字段与日期
-& 模型含 \texttt{title/text/date\_added/owner}；\texttt{auto\_now\_add} 自动写入创建时间；\texttt{Meta.ordering} 按日期和 id 倒序
+& 模型含 \texttt{title/text/date\_added/owner}；\keytt{auto\_now\_add} 自动写入创建时间；\keytt{Meta.ordering} 按日期和 id 倒序
 & 图~\ref{fig:home} 中 15 Dec 在 9 Dec 之前；\texttt{seed\_demo} 与迁移\\
 admin 建超级用户和两篇短文
 & \texttt{admin.py} 注册 \texttt{BlogPostAdmin}；\texttt{seed\_demo} 幂等创建 admin、p1nutter、kai 与两篇 p1nutter 的文章
 & \texttt{/admin/} 可列出并编辑两篇；数据库基线 3 用户、2 文章\\
 New / Edit 两套独立表单
-& \texttt{NewPostForm} 与 \texttt{EditPostForm} 是两个类，各有 URL、视图、模板和提交目的；前者 \texttt{commit=False} 后赋 owner，后者绑定 \texttt{instance=post}
+& \texttt{NewPostForm} 与 \texttt{EditPostForm} 是两个类，各有 URL、视图、模板和提交目的；前者 \keytt{commit=False} 后赋 owner，后者绑定 \keytt{instance=post}
 & 图~\ref{fig:new} 与图~\ref{fig:prefill}，29 项测试中的表单/views 用例\\
 作者修改同一条记录并持久化
 & \texttt{EditPostForm(request.POST, instance=post)} 走 UPDATE，保存后重定向到该文章详情
 & 图~\ref{fig:saved}：原 id 1 标题和正文更新，刷新仍在，首页仍 2 篇\\
 公开阅读与登录限制
-& \texttt{home/post\_detail} 不加登录限制；\texttt{post\_new/post\_edit} 加 \texttt{@login\_required}
+& \texttt{home/post\_detail} 不加登录限制；\texttt{post\_new/post\_edit} 加 \keytt{@login\_required}
 & 游客可读全文；直接访问新帖或编辑 URL 被 302 到登录页且无写入\\
 不同账号不得改他人文章
-& \texttt{post\_edit} 在绑定表单前比较 \texttt{request.user.pk} 与 \texttt{post.owner\_id}，不等立即返回 HTTP 403
+& \texttt{post\_edit} 在绑定表单前比较 \keytt{request.user.pk} 与 \keytt{post.owner\_id}，不等立即返回 HTTP 403
 & 图~\ref{fig:readonly}、图~\ref{fig:403}；Kai 的 GET 与伪造 POST 均被拒；admin 前台编辑同样 403\\
 复古未来主义与滚动动画
-& 8 个响应式模板、本地字体与纯 CSS/JS 动效；\texttt{IntersectionObserver} 触发右滑入场，尊重减少动效偏好
+& 8 个响应式模板、本地字体与纯 CSS/JS 动效；\keytt{IntersectionObserver} 触发右滑入场，尊重减少动效偏好
 & 图~\ref{fig:motion} 的中间帧；21 项动效/降级检查通过\\
 \bottomrule
 \end{tabularx}
-\caption{需求—实现—证据总览（红色内容均为本人工作）}
+\caption{课程要求—实现—证据对照总览（红色标记为本人实现的关键机制）}
 \label{tab:map}
 \end{table}
 
@@ -226,8 +231,8 @@ New / Edit 两套独立表单
 \centering
 \begin{tikzpicture}[
   font=\scriptsize,
-  box/.style={draw=ownedred!75!black, fill=ownedred!3, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7.5mm},
-  arr/.style={-{Latex[length=1.45mm]}, draw=ownedred!75!black, line width=0.45pt}
+  box/.style={draw=diagramblue!80!black, fill=diagramblue!5, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7.5mm},
+  arr/.style={-{Latex[length=1.45mm]}, draw=diagramblue!80!black, line width=0.45pt}
 ]
 \node[box, text width=13.1cm] (browser) at (0,0) {\textbf{浏览器 / 表现层}：Django 模板渲染的 HTML + 本地 CSS、字体、原生 JavaScript（无外部 CDN）};
 \node[box, text width=7.1cm] (urls) at (0,-1.22) {\textbf{路由层} \texttt{blogs/urls.py}：URL 模式 $\rightarrow$ 视图函数 / 登录类视图};
@@ -240,7 +245,7 @@ New / Edit 两套独立表单
 \draw[arr] (urls.south) -- (write.north);
 \draw[arr] (urls.south) -- ++(0,-0.21) -| (accounts.north);
 \draw[arr] (write.south) -- ++(0,-0.18) -- (writedetail.north);
-\node[box, draw=ownedred!80!black, fill=ownedred!10, text width=13.1cm] (db) at (0,-6.32) {\textbf{数据层} SQLite \texttt{db.sqlite3}：\texttt{blogs\_blogpost}（owner 外键 $\rightarrow$ \texttt{auth\_user}）\quad+\quad Django 用户、会话与迁移表};
+\node[box, draw=diagramblue!85!black, fill=diagramblue!12, text width=13.1cm] (db) at (0,-6.32) {\textbf{数据层} SQLite \texttt{db.sqlite3}：\texttt{blogs\_blogpost}（owner 外键 $\rightarrow$ \texttt{auth\_user}）\quad+\quad Django 用户、会话与迁移表};
 \draw[arr] (read.south) -- ++(0,-0.32) -| (db.north);
 \draw[arr] (writedetail.south) -- (db.north);
 \draw[arr] (accounts.south) -- ++(0,-0.32) -| (db.north);
@@ -297,10 +302,10 @@ class BlogPost(models.Model):
     )
 
     class Meta:
-        ordering = ["-date_added", "-id"]
+        @@ordering = ["-date_added", "-id"]@@
 \end{lstlisting}
 
-\texttt{title} 限长 200，\texttt{text} 存全文。\texttt{date\_added} 使用 \texttt{auto\_now\_add=True}，只在第一次保存时由服务器写入，
+\texttt{title} 限长 200，\texttt{text} 存全文。\texttt{date\_added} 使用 \keytt{auto\_now\_add=True}，只在第一次保存时由服务器写入，
 既保证两篇种子文章有真实时间，也避免用户在表单里伪造日期；两篇文章的时间相同时再用主键倒序，排序稳定。
 \texttt{owner} 指向 \texttt{settings.AUTH\_USER\_MODEL} 而不是写死某个 User 类，\texttt{on\_delete=CASCADE}，
 反向名 \texttt{blog\_posts} 方便从用户取文章。\texttt{get\_absolute\_url()} 用 \texttt{reverse("blogs:post\_detail")} 生成详情地址，
@@ -318,7 +323,7 @@ Kai Chen 显示为姓名；\texttt{reading\_minutes} 按空白分词，$\max(1,\
 页面上有两个独立的作者表单：New post 和 Edit post。我在 \texttt{forms.py} 中让它们分别继承
 \texttt{ModelForm} 的公共字段与样式，但对外是两个不同类 \texttt{NewPostForm}、\texttt{EditPostForm}，
 并分别由 \texttt{post\_new}、\texttt{post\_edit} 视图、各自模板和 URL 处理。两者的 \texttt{Meta.fields} 都只有
-\texttt{("title","text")}，不包含 \texttt{owner}、\texttt{date\_added}，因此浏览器额外构造的 POST 字段不能改变归属或时间。
+\texttt{("title","text")}，不包含 \texttt{owner}、\texttt{date\_added}，因此浏览器额外构造的 POST 字段\key{不能改变归属或时间}。
 \texttt{clean\_title()} 与 \texttt{clean\_text()} 去除首尾空白并拒绝纯空白内容，空表单会带着错误提示重新显示而不会写库。
 最关键的两段视图逻辑如下（为节省篇幅省略了消息、模板上下文和错误回显的细节，仓库保存逐行完整源码）：
 
@@ -328,8 +333,8 @@ def post_new(request):
     if request.method == "POST":
         form = NewPostForm(request.POST)
         if form.is_valid():
-            post = form.save(commit=False)   # do not write before ownership is set
-            post.owner = request.user         # owner comes from the signed-in session
+            @@post = form.save(commit=False)   # do not write before ownership is set@@
+            @@post.owner = request.user         # owner comes from the signed-in session@@
             post.save()
             return redirect(post.get_absolute_url())
     else:
@@ -340,21 +345,21 @@ def post_new(request):
 @login_required
 def post_edit(request, post_id):
     post = get_object_or_404(BlogPost.objects.select_related("owner"), pk=post_id)
-    if request.user.pk != post.owner_id:     # server-side boundary, before any form work
+    @@if request.user.pk != post.owner_id:     # server-side boundary, before any form work@@
         return render(request, "blogs/403.html",
                       {"post": post, "viewer_name": _viewer_name(request)}, status=403)
     if request.method == "POST":
-        form = EditPostForm(request.POST, instance=post)
+        @@form = EditPostForm(request.POST, instance=post)@@
         if form.is_valid():
-            post = form.save()                # UPDATE the same primary key
+            @@post = form.save()                # UPDATE the same primary key@@
             return redirect(post.get_absolute_url())
     else:
         form = EditPostForm(instance=post)    # GET preloads the existing title and text
     return render(request, "blogs/post_edit.html", {"form": form, "post": post})
 \end{lstlisting}
 
-新建走 INSERT、编辑走 UPDATE，是两条语义不同的路径。\texttt{form.save(commit=False)} 只构造尚未入库的实例，
-下一行由服务端把 \texttt{owner} 设为 \texttt{request.user} 后才首次保存；页面不会、也不能提交 owner。
+\key{新建走 INSERT，编辑走 UPDATE}，是两条语义不同的路径。\texttt{form.save(commit=False)} 只构造尚未入库的实例，
+下一行\key{由服务端把 \texttt{owner} 设为 \texttt{request.user} 后才首次保存}；页面不会、也不能提交 owner。
 编辑时先取得 \texttt{post}，再把同一个对象作为 \texttt{instance} 交给 \texttt{EditPostForm}；校验通过调用 \texttt{post.save()}，
 Django 按已有主键发出 UPDATE，因此主键、owner 与原创建日期都保持，也不会在首页多出副本。
 GET 使用 \texttt{EditPostForm(instance=post)} 渲染，浏览器里的标题框和正文框已填入原值，前端看到的是“修改已有”而不是“重新创建”。
@@ -371,12 +376,12 @@ GET 使用 \texttt{EditPostForm(instance=post)} 渲染，浏览器里的标题�
 编辑权限不是“登录即可”。我在视图中定义并复用一个判断：
 \begin{lstlisting}
 def _can_edit(request, post):
-    return request.user.is_authenticated and request.user.pk == post.owner_id
+    @@return request.user.is_authenticated and request.user.pk == post.owner_id@@
 \end{lstlisting}
 详情页用它决定是否显示编辑卡片；真正决定请求命运的是 \texttt{post\_edit} 在方法分派之前执行的
 \texttt{request.user.pk != post.owner\_id}。不相等时立刻渲染 \texttt{blogs/403.html} 并返回 HTTP 403，
 此时还没有执行 \texttt{EditPostForm(request.POST, instance=post)}，因此无论访问方法、请求体是否合法、CSRF 是否有效，
-非所有者都到不了校验或保存语句。\texttt{request.user} 来自签名会话而不是可任填的表单字段，所以把 POST 中的
+非所有者都\key{到不了校验或保存语句}。\texttt{request.user} 来自签名会话而不是可任填的表单字段，所以把 POST 中的
 \texttt{owner=2} 改成自己也不会改变判定。不存在的 id 由 \texttt{get\_object\_or\_404} 返回 404，不泄露编辑界面。
 \texttt{is\_staff}/超级用户身份也不能绕过公开编辑路由，因为比较的是主键；但 admin 是独立的站点管理入口，
 超级用户在那里可按课程要求管理所有 \texttt{BlogPost} 和用户，这两条路径职责不同。
@@ -398,22 +403,22 @@ def _can_edit(request, post):
 \texttt{signup}、\texttt{403} 七个页面模板分别继承，共 8 个文件。
 
 \paragraph{滚动入场的实现.} 动效层只有一个原生脚本 \texttt{motion.js}（约 3\,KB）和一份 \texttt{motion.css}，不依赖动画库。
-\texttt{base.html} 头部先判断：只有浏览器支持 \texttt{IntersectionObserver} 且没有设置 \texttt{prefers-reduced-motion: reduce}
+\texttt{base.html} 头部先判断：只有浏览器支持 \keytt{IntersectionObserver} 且没有设置 \texttt{prefers-reduced-motion: reduce}
 时才给 \texttt{html} 加 \texttt{js} 类；否则一开始就不隐藏任何内容。CSS 只在 \texttt{html.js [data-reveal]} 下设置初始状态，
 例如向右入场的模块被放到 \texttt{translate3d(clamp(76px,9vw,150px),12px,0) rotate(1.4deg)}，透明处为 0；
 加上 \texttt{.is-revealed} 后过渡到 \texttt{translate3d(0,0,0)} 和完全不透明。
 过渡时长为透明度 0.72\,s、位移 0.98\,s，使用 \texttt{cubic-bezier(0.16,1,0.3,1)} 缓出；
 延迟由 \texttt{var(--reveal-order) * 118ms} 决定。首页给第二屏的循环项写入 \texttt{forloop.counter0}：第一篇文章序号 0、
-第二篇序号 1、第三张邀请卡序号 2，所以到达第二屏时三个模块依次从右侧不同时刻滑入，而不是整块同时出现。
+第二篇序号 1、第三张邀请卡序号 2，所以到达第二屏时\key{三个模块依次从右侧不同时刻滑入}，而不是整块同时出现。
 继续往下，About 面板上浮缩放入场，P1 头像落位，四枚主题标签按序弹出，装饰轨道环缓慢转动。
 
 \paragraph{触发与可访问性.} 脚本查询所有 \texttt{[data-reveal]}，建立 \texttt{IntersectionObserver}，以
 \texttt{threshold: 0.12} 和底部 \texttt{rootMargin: "0px 0px -8\% 0px"} 判定进入视口；元素相交就添加
-\texttt{is-revealed} 并立即 \texttt{unobserve}，动画只播放一次，不会在滚动中反复抖动。脚本还以
+\texttt{is-revealed} 并立即 \texttt{unobserve}，\key{动画只播放一次}，不会在滚动中反复抖动。脚本还以
 \texttt{requestAnimationFrame} 合并滚动事件更新顶部阅读进度条；其他页面也有分层的入场过渡，
 支持的浏览器还有跨文档 View Transition。若脚本因异常未启动，头部 2.5\,s 的保险计时器会移除 \texttt{js} 类让内容可见；
 若用户系统开启“减少动态效果”，CSS 媒体查询直接令所有内容可见且不位移，脚本也监听偏好实时切换。
-打印时所有隐藏状态被取消。也就是说动画是增强层：关掉 JavaScript、切换 reduced-motion 后，阅读、发帖、编辑与权限仍完全可用。
+打印时所有隐藏状态被取消。也就是说动画是增强层：\key{关掉 JavaScript、切换 reduced-motion 后，阅读、发帖、编辑与权限仍完全可用}。
 \end{owned}
 
 % ============================================================
@@ -425,7 +430,7 @@ def _can_edit(request, post):
 \subsection{复现环境与演示账号}
 运行环境为 Windows 上的 Python 3.12 虚拟环境、Django 6.1.4、SQLite 3，浏览器取证使用真实 Chrome 158（headless CDP 驱动，1440\,px 与 390\,px 两种视口）。
 项目无需联网即可运行，因为字体、纹理、图标、CSS 与 JavaScript 全部在仓库中。进入项目目录后按 README 执行：
-\begin{lstlisting}[language=,basicstyle=\ttfamily\scriptsize\color{ownedred}]
+\begin{lstlisting}[language=,basicstyle=\ttfamily\scriptsize\color{black}]
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
@@ -489,8 +494,8 @@ p1nutter、发布按钮为 PUBLISH DISPATCH；POST 后由服务器把 owner 设�
 点击 SAVE CHANGES。结果如图~\ref{fig:saved}：顶部出现青绿色成功横幅
 “Changes saved — the same dispatch now carries your update.”；地址和主键仍是 \texttt{/posts/1/}，
 大标题已经是改为后的文字，正文原四段保留且末尾出现新追加的 Revision note，作者仍为 p1nutter，右侧仍显示编辑入口。
-脚本接着重新 GET \texttt{/posts/1/}，新标题与新段落仍在，说明写入已持久化而非仅一次响应；再访问首页，仍只有两张文章卡，
-第一张标题更新、第二张不变，没有生成第三篇。紧接着脚本再次打开编辑表单，把原标题与原文原样写回并刷新确认：
+脚本接着重新 GET \texttt{/posts/1/}，\key{新标题与新段落仍在，说明写入已持久化而非仅一次响应}；再访问首页，仍只有两张文章卡，
+第一张标题更新、第二张不变，\key{没有生成第三篇}。紧接着脚本再次打开编辑表单，把原标题与原文原样写回并刷新确认：
 数据库恢复两篇初始文章，页面顶部的临时取证内容未留下。两次真实保存共 17 项断言全部通过，是最终报告的直接证据。
 \begin{figure}[H]
 \centering
@@ -522,7 +527,7 @@ but ‘A small radio, still listening’ was written by p1nutter. Only the autho
 \end{figure}
 
 为验证拒绝不是只靠隐藏按钮或只拦截 GET，真实 Chrome 的权限流程还以 Kai 的有效会话和页面 CSRF token 向
-\texttt{/posts/1/edit/} 提交了修改后的标题与正文的伪造 POST，服务器仍返回 403 且再读记录确认标题、正文、owner 均未改变。
+\texttt{/posts/1/edit/} 提交了修改后的标题与正文的伪造 POST，\key{服务器仍返回 403 且再读记录确认标题、正文、owner 均未改变}。
 同一流程还让 Kai 新建并编辑自己的文章成功，确认“不能改别人的”不等于“不能写博客”。以 \texttt{admin} 登录后，
 \texttt{/admin/blogs/blogpost/} 能列出 p1nutter 与 Kai 的文章，admin 的 change form 能打开并管理 p1nutter 的文章；
 但以 Site Admin 的会话直接访问公开的 \texttt{/posts/1/edit/} 同样得到 403，详情页也只读，证明公开编辑路由严格按 owner 而非按权限等级放行。
@@ -532,7 +537,7 @@ Django 测试还覆盖了一个 \texttt{is\_staff=True} 的非 owner 账号，�
 图~\ref{fig:motion} 不是设计稿，而是真实游客首页从顶部逐渐滚到第二屏时，在过渡进行中抓取的 1440$\times$1100 中间帧：
 上方细阅读进度条已开始增长，第一、第二张文章卡已经基本到位（仍有轻微透明与位移），右侧第三张邀请卡正从更靠右的位置、
 以较低不透明度进入，三者的状态明显不同步，直观显示依次错开的从右滑入。动效探针记录到首屏静止后，
-三块依次从右侧正位移经过中间帧到 0，透明度从小于 1 过渡到 1；静止后三块均为 \texttt{is-revealed}、完整不透明且回到原位。
+\key{三块依次从右侧正位移经过中间帧到 0}，透明度从小于 1 过渡到 1；静止后三块均为 \texttt{is-revealed}、完整不透明且回到原位。
 在第二屏触发之前它们按设计处于右侧预定位；页面底部 About 面板随后上浮、头像与标签依次入场也能观察到。
 移动端 390\,px 下仍按滚动逐个显现且无横向溢出；系统设置减少动效时，探针确认三块与 About 全部立即显示、无动画过渡；
 强制禁用页面 JavaScript 后，所有正文、表单按钮仍在文档流中可见可用。这些降级路径均通过 21 项动效检查且无未捕获的 JavaScript 异常。
