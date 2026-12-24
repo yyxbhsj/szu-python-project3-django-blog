@@ -1,124 +1,89 @@
-# Orbital Notebook — Project 3 personal blog
+# Orbital Notebook — Project 3 个人博客
 
-A small, public personal blog built with Django. The design is retro-futurist:
-warm paper-coloured dispatch cards, a deep-space navy hero, an orange striped
-sun, orbit rings and retro display typography. The author is **p1nutter**.
+这是一个使用 Django 构建的小型公开个人博客，整体采用**复古未来主义**风格：
+暖纸质色调的文章卡片、深邃的太空蓝首屏、橙色条纹太阳、轨道环和具有复古感的展示字体。
+博客作者是 **p1nutter**。
 
-- **Django project:** `Blog`
-- **Django app:** `blogs`
-- **Model:** `BlogPost` (`title`, `text`, `date_added`, `owner`)
-- **Demo author:** p1nutter (login name `p1nutter`), with a second account
-  `kai` for the ownership demonstration and `admin` for the Django admin site
+- **Django 项目：** `Blog`
+- **Django 应用：** `blogs`
+- **数据模型：** `BlogPost`（`title`、`text`、`date_added`、`owner`）
+- **演示作者：** `p1nutter`（登录名也是 `p1nutter`）；另有第二个账号 `kai` 用于演示“不能编辑他人文章”，以及用于 Django 后台管理的 `admin` 账号。
 
-> **中文复现说明：** 如何分别以游客、p1nutter、Kai、admin 登录、发帖、编辑和验证
-> 越权拒绝，以及动画和自测结果，见
+> **中文复现说明：** 如何以游客、p1nutter、Kai、admin 四种身份登录、发帖、编辑，以及如何验证越权编辑会被拒绝，动画和自测结果如何复现，详见
 > [权限自测与复现说明](docs/权限自测与复现说明.md)。
 
-## Experiment report and submission
+## 实验报告与提交材料
 
-- **Final report (PDF):** [实验报告：Django 个人博客](实验报告_Django个人博客_游鸿华.pdf)
-- **Report source:** [`report/main.tex`](report/main.tex) with the screenshots it
-  uses in [`report/figs/`](report/figs/); [`report_overleaf.zip`](report_overleaf.zip)
-  is ready to upload to Overleaf.
-- **Self-test records:** [`docs/verification/`](docs/verification/) holds the
-  archived results of the permission run, the motion run and the final
-  author edit/reload/restore run. The human-readable version with every
-  expected message is [`docs/权限自测与复现说明.md`](docs/权限自测与复现说明.md).
+- **最终报告（PDF）：** [实验报告：Django 个人博客](实验报告_Django个人博客_游鸿华.pdf)
+- **报告源码：** [`report/main.tex`](report/main.tex) 以及它引用的 [`report/figs/`](report/figs/) 截图；[`report_overleaf.zip`](report_overleaf.zip) 可直接上传到 Overleaf 编译。
+- **自测记录：** [`docs/verification/`](docs/verification/) 保存了权限流程、交互动效以及最后一次“作者编辑 → 刷新确认 → 恢复原文”的真实浏览器测试结果。包含每条预期提示的中文说明见 [`docs/权限自测与复现说明.md`](docs/权限自测与复现说明.md)。
 
-In the report, all regular text and every section/subsection heading are
-black. Red is reserved for selective highlights of the key mechanisms in the
-student's own implementation: the ownership check, the separate create/edit
-paths, the critical lines of code and the main verification results. The
-template's cover, section names, quoted requirements, grading page and
-references remain black.
+报告中的普通正文与所有章节、小节标题均为黑色。红色只用于选择性标出本人实现中的关键机制：所有权检查、彼此独立的新建与编辑路径、关键代码行以及主要验证结论。模板原有的封面、章节名称、引用的任务要求、评分页和参考文献均保持黑色。
 
-## Screenshots from the running site
+## 运行中的网站截图
 
-All screenshots in [`docs/screenshots/`](docs/screenshots/) were captured from
-this Django app running locally in Chrome (1440 px desktop, 390 px mobile) on
-20 Dec 2026.
+[`docs/screenshots/`](docs/screenshots/) 中的所有截图，均截取自本地运行的 Django 应用（Chrome，桌面端 1440 px、移动端 390 px，2026 年 12 月 20 日）。
 
-**Public homepage** — p1nutter's introduction, two dated posts newest first,
-and the author about panel:
+**公开首页**——p1nutter 的自我介绍、两篇按日期从新到旧排列的文章，以及作者介绍面板：
 
-![Homepage on desktop](docs/screenshots/01-home-desktop.png)
+![桌面端首页](docs/screenshots/01-home-desktop.png)
 
-**Scroll motion caught mid-flight** — at about a quarter of a second after the
-second section enters, the first two dispatch modules have already slid in
-from the right while the third is just arriving:
+**滚动动效的实测中间帧**——第二屏进入视口约四分之一秒时，前两个文章模块已经从右侧滑入，第三个模块才刚刚开始进入：
 
-![Homepage dispatch modules sliding in from the right](docs/screenshots/11-home-cards-sliding-in.png)
+![首页文章模块依次从右侧滑入](docs/screenshots/11-home-cards-sliding-in.png)
 
-| Author's own post (Edit link visible) | Another signed-in user's view (read-only) |
+| 作者查看自己的文章（显示编辑入口） | 其他已登录用户查看（只读） |
 | --- | --- |
-| ![p1nutter viewing their own post](docs/screenshots/04-post-detail-author.png) | ![Kai viewing p1nutter's post without an Edit link](docs/screenshots/05-post-detail-other-user.png) |
+| ![p1nutter 查看自己的文章](docs/screenshots/04-post-detail-author.png) | ![Kai 查看 p1nutter 的文章，没有编辑按钮](docs/screenshots/05-post-detail-other-user.png) |
 
-**Refused request** — Kai opens `/posts/1/edit/` directly and gets HTTP 403:
+**被拒绝的请求**——Kai 直接在地址栏打开 `/posts/1/edit/`，得到 HTTP 403：
 
-![403 Transmission refused page for Kai](docs/screenshots/06-edit-refused-403.png)
+![Kai 访问时显示的 403 拒绝编辑页面](docs/screenshots/06-edit-refused-403.png)
 
-More views: [mobile homepage](docs/screenshots/02-home-mobile.png),
-[guest post detail](docs/screenshots/03-post-detail-guest.png),
-[new-post form](docs/screenshots/07-new-post.png),
-[edit form preloaded with the existing post](docs/screenshots/08-edit-post.png),
-[sign-in page with demo accounts expanded](docs/screenshots/09-login-demo-accounts.png),
-[mobile sign-in page](docs/screenshots/10-login-mobile.png).
+更多界面：[移动端首页](docs/screenshots/02-home-mobile.png)、
+[游客查看文章详情](docs/screenshots/03-post-detail-guest.png)、
+[新建文章表单](docs/screenshots/07-new-post.png)、
+[已预填原文的编辑表单](docs/screenshots/08-edit-post.png)、
+[展开演示账号提示的登录页](docs/screenshots/09-login-demo-accounts.png)、
+[移动端登录页](docs/screenshots/10-login-mobile.png)。
 
-## What it does
+## 功能与权限一览
 
-| Visitor / action | Result |
+| 访问者与操作 | 结果 |
 | --- | --- |
-| Guest opens the homepage | Reads p1nutter's introduction and every post, newest first, with title and date |
-| Guest opens a post | Reads the full post text, without signing in |
-| Guest tries to add or edit a post | Redirected to the sign-in page |
-| Signed-in user publishes a post | A new `BlogPost` is saved with `owner = request.user` |
-| Author edits their own post | The same record is updated in place; no duplicate is created |
-| A different signed-in user tries to edit it | HTTP 403 with a “Transmission refused” page; nothing is changed, even on POST |
-| Signed-in user visits `/admin/` | Available to staff accounts; the superuser can manage every post and user |
+| 游客打开首页 | 可阅读 p1nutter 的介绍和全部文章，按日期从新到旧排列，并显示标题和日期 |
+| 游客打开一篇文章 | 无需登录即可阅读全文 |
+| 游客尝试新增或编辑文章 | 被重定向到登录页 |
+| 已登录用户发布文章 | 保存一条新的 `BlogPost`，其 `owner = request.user` |
+| 作者编辑自己的文章 | 更新原记录本身，不会生成重复文章 |
+| 另一个已登录用户尝试编辑 | 返回 HTTP 403 和“Transmission refused”页面；无论 GET 还是 POST，内容都不会被改动 |
+| 已登录用户访问 `/admin/` | 站点工作人员（staff）可进入；超级用户可管理全部文章和用户 |
 
-The homepage and detail pages only render an Edit link for the post's owner.
-The server-side check runs in the edit view **before** any form is validated
-or saved, so forging a POST request does not bypass the rule. Staff status does
-not bypass it either: on the public edit route only `post.owner` may edit.
-Superusers can still manage records through the separate `/admin/` interface.
+首页和文章详情页只会向文章作者渲染“编辑”链接。
+真正的服务器端检查位于编辑视图中，发生在**任何表单校验或保存操作之前**，因此即使伪造 POST 请求也无法绕过这条规则。
+staff 身份同样不能绕过：在公开的编辑路由中，仍然只有 `post.owner` 可以编辑。
+超级用户可以在另一个独立的 `/admin/` 后台中管理记录。
 
-## Motion and progressive enhancement
+## 过渡动画与渐进增强
 
-The site uses no animation library and no Node build step. The motion layer is
-a small stylesheet plus one vanilla script:
+本站不依赖任何动画库，也没有 Node 构建步骤。动效层只有一份小型样式表和一段原生 JavaScript：
 
-- `blogs/static/blogs/css/motion.css` — CSS transitions/keyframes and a
-  `prefers-reduced-motion` calm mode.
-- `blogs/static/blogs/js/motion.js` — marks the page as JS-capable, observes
-  reveal points with `IntersectionObserver`, drives the top reading-progress
-  rail, and restores the page if motion cannot start.
+- `blogs/static/blogs/css/motion.css`：负责 CSS 过渡、关键帧动画，以及 `prefers-reduced-motion` 下的温和降级模式。
+- `blogs/static/blogs/js/motion.js`：为页面标记“JavaScript 可用”，用 `IntersectionObserver` 观察入场触发点，驱动顶部阅读进度条，并在动画无法启动时恢复页面内容。
 
-What you can see on the homepage:
+首页上可以看到的动效如下：
 
-1. **On load** the author intro rises line by line, the planet scene enters,
-   and then the orbit drawing drifts slowly.
-2. **Scrolling to the second section** (“Latest transmissions”) reveals the
-   three modules in sequence. The two dispatch cards and the invite card
-   slide in **from the right** with a slight settling rotation; each starts
-   about 118 ms after the previous one.
-3. **Further down**, the author panel floats up, the portrait settles, topic
-   tags pop in one by one, and the decorative orbit rings rotate.
-4. A thin orange-to-yellow-to-teal **reading-progress rail** grows across the
-   top as you scroll. Inner pages (post, compose, sign-in, 403) have their own
-   staggered entrance, and browsers supporting cross-document View
-   Transitions get a soft 0.28 s page change.
-5. With `prefers-reduced-motion: reduce`, all content is immediately visible
-   with no sliding or looping motion. Without JavaScript, nothing stays
-   hidden: a safety rule removes JS-only hiding if the motion script does not
-   start. Printing also shows all content.
+1. **页面载入时**，作者介绍逐行向上浮起，行星场景随后入场，然后轨道线条缓慢漂移。
+2. **下滑到第二屏（“Latest transmissions”）时**，三个模块依次显现。两张文章卡片和一张邀请访客发帖的卡片**从右侧**滑入，并带有轻微的回正旋转；每一项比前一项晚约 118 ms 开始。
+3. **继续下滑**，作者面板向上浮起，头像落位，主题标签逐个弹出，装饰性轨道环缓慢旋转。
+4. 随着页面滚动，顶部一条由橙到黄再到青色的细长**阅读进度线**会逐渐增长。内页（文章、发布、编辑、登录、403）也有各自的错峰入场，支持跨文档 View Transitions 的浏览器还会获得柔和的 0.28 s 页面切换效果。
+5. 当系统开启 `prefers-reduced-motion: reduce` 时，全部内容立即显示，没有滑入或循环动画。禁用 JavaScript 时，也没有任何内容会一直隐藏：如果动效脚本未能启动，一条兜底规则会移除仅由 JavaScript 添加的隐藏状态。打印时也会显示全部内容。
 
-The reveal layer is deliberately enhancement-only: the text, forms and
-permission rules work exactly the same when animations are disabled.
+入场动效层刻意只做“渐进增强”：即使关闭动画，正文、表单和权限规则的表现也完全相同。
 
-## Local setup
+## 本地运行
 
-Requires **Python 3.12 or newer** (Django 6.1 requires it). The repository has
-no Node build step and no database setup beyond `migrate`.
+需要 **Python 3.12 或更高版本**（Django 6.1 的要求）。仓库没有 Node 构建步骤，除了 `migrate` 也不需要额外的数据库配置。
 
 ### Windows PowerShell
 
@@ -131,7 +96,7 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
-Open <http://127.0.0.1:8000/>.
+然后打开 <http://127.0.0.1:8000/>。
 
 ### macOS / Linux
 
@@ -144,105 +109,78 @@ python manage.py seed_demo
 python manage.py runserver
 ```
 
-`seed_demo` is idempotent: it creates the demo accounts if missing, resets
-their local demo passwords, and creates p1nutter's two starter posts only when
-they do not exist. It upgrades the older `mina` demo login to `p1nutter` on an
-existing local demo database. It never overwrites existing post content.
-Re-running it is safe, and you can also add posts through the admin site.
+`seed_demo` 是幂等命令：如果演示账号不存在就创建，重置它们的本地演示密码，并且只在 p1nutter 的两篇初始文章不存在时才创建文章。对于之前遗留的本地演示数据库，它会把旧演示账号 `mina` 升级为 `p1nutter`。它绝不会覆盖已有的文章正文。重复运行是安全的，你也可以通过后台管理站点添加文章。
 
-## Demo accounts (local only)
+## 演示账号（仅供本地验收）
 
-| Login name | Password | Display name | Role |
+| 登录名 | 密码 | 显示名 | 角色与权限 |
 | --- | --- | --- | --- |
-| `p1nutter` | `orbital-demo-2026` | p1nutter | Author / owner of the two starter posts; may publish and edit their own posts |
-| `kai` | `orbital-demo-2026` | Kai Chen | Second ordinary member; may publish and edit his own posts, refused when editing p1nutter's posts |
-| `admin` | `orbital-admin-2026` | Site Admin | Superuser for `/admin/`; on the public blog the owner rule still applies |
+| `p1nutter` | `orbital-demo-2026` | p1nutter | 两篇初始文章的作者／所有者；可以发布并编辑自己的文章 |
+| `kai` | `orbital-demo-2026` | Kai Chen | 第二个普通成员；可以发布并编辑自己的文章，但尝试编辑 p1nutter 的文章会被拒绝 |
+| `admin` | `orbital-admin-2026` | Site Admin | `/admin/` 的超级用户；在公开博客前台仍然遵守作者所有权规则 |
 
-The sign-in page has a collapsible “Demo accounts for this local build”
-reminder. These passwords are for local marking only; set a real secret key
-and change the credentials before any public deployment. New visitors can
-also create an ordinary account at `/accounts/signup/`; that account can
-publish and edit its own posts but cannot edit p1nutter's.
+登录页带有一个可折叠的“Demo accounts for this local build”提示。
+这些密码仅用于本地验收；部署到公网之前，请设置真实的密钥并更换这些口令。
+新访客也可以在 `/accounts/signup/` 注册一个普通账号；该账号可以发布并编辑自己的文章，但不能编辑 p1nutter 的文章。
 
-## Suggested marking walkthrough
+## 建议验收流程
 
-1. Open <http://127.0.0.1:8000/> in a private window, signed out. Note
-   p1nutter's new introduction, two dated posts newest-first, and that
-   clicking a title opens the full text.
-2. Scroll down slowly from the top: the hero enters on load, then the three
-   dispatch modules in “Latest transmissions” arrive from the right one by one.
-   Continue to the about panel to see the floating panel and rotating rings.
-3. Visit `/posts/new/` or `/posts/1/edit/` while signed out → redirected to sign in.
-4. Sign in as `p1nutter` → “New post” → publish a post. The new dispatch appears
-   first on the homepage, dated today. Open it and click “Edit this post”.
-5. Change its title and/or text and save. You return to the same post URL
-   (same ID) with its new title/text and unchanged author and creation date.
-   Refresh the page to confirm persistence; the homepage still has one copy.
-6. Sign out, then sign in as `kai`. Open p1nutter's post: there is no Edit link,
-   only “Read-only for you”. Going directly to `/posts/<id>/edit/` returns the
-   custom **403 Transmission refused** page. A forged POST is refused too and
-   the record stays unchanged. Kai can still publish and edit his own posts.
-7. Optional: `/admin/` → sign in as `admin` to see and edit all `BlogPost`
-   records. `seed_demo` creates two posts there. Visit `/posts/1/edit/` as the
-   superuser on the public site and you still get 403 — admin is not an author.
+1. 在未登录的无痕窗口中打开 <http://127.0.0.1:8000/>，查看 p1nutter 的新介绍、两篇按日期从新到旧排列的文章，并确认点击标题可以打开全文。
+2. 从页面顶部缓慢向下滚动：首屏内容在载入时入场，然后“Latest transmissions”中的三个文章模块依次从右侧滑入。继续向下，可以看到作者面板上浮、轨道环旋转。
+3. 未登录时访问 `/posts/new/` 或 `/posts/1/edit/`，应当被重定向到登录页。
+4. 以 `p1nutter` 登录，点击“New post”并发布一篇文章。新文章会出现在首页最前面，日期为当天。打开它并点击“Edit this post”。
+5. 修改标题和／或正文并保存。页面仍会回到同一篇文章的地址（同一个 ID），显示新的标题和正文，作者与创建日期保持不变。刷新页面可确认已经持久化；首页仍然只有一篇文章。
+6. 退出登录，再以 `kai` 登录。打开 p1nutter 的文章：没有编辑链接，只显示“Read-only for you”。直接访问 `/posts/<id>/edit/` 会看到自定义的 **403 Transmission refused** 页面。伪造的 POST 同样会被拒绝，记录保持不变。Kai 仍然可以发布并编辑自己的文章。
+7. 可选：访问 `/admin/` 并以 `admin` 登录，查看并编辑所有 `BlogPost` 记录；`seed_demo` 会在那里创建两篇文章。以超级用户身份在前台访问 `/posts/1/edit/` 仍然得到 403——管理员并不是文章作者。
 
-For exact steps, expected messages, screenshots and how to reset the demo,
-see the [Chinese reproduction guide](docs/权限自测与复现说明.md).
+精确步骤、预期提示文字、截图以及重置演示数据库的方法，请见[中文复现说明](docs/权限自测与复现说明.md)。
 
-## Run the checks
+## 运行检查
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py test blogs -v 2
 ```
 
-The 29-test Django suite covers public reading, the dated newest-first list,
-the p1nutter persona, sign-in requirements, publishing with server-assigned
-ownership, preloaded edit forms, in-place updates, refusal of another account
-on both GET and POST, form validation, owner-only Edit links, signup/logout,
-and the admin. In addition, the December 2026 self-test exercised the running
-site in real Chrome (42 permission-flow checks and 21 motion checks); the
-record and repeat steps are in the Chinese guide. Those browser checks do not
-add any runtime dependency to the project.
+包含 29 个测试的 Django 测试套件覆盖：公开阅读、按日期从新到旧的列表、p1nutter 的作者身份、登录要求、由服务端指定所有权的发布流程、预填原文的编辑表单、原地更新、对其他账号 GET 与 POST 的拒绝、表单校验、仅作者可见的编辑链接、注册／退出以及后台管理。此外，2026 年 12 月的自测还在真实 Chrome 中运行了网站本身（42 项权限流程检查与 21 项动效检查），记录和复现步骤都在中文说明中。这些浏览器检查不会给项目增加任何运行时依赖。
 
-## Configuration
+## 配置
 
-The defaults are ready for local marking (SQLite `db.sqlite3`, DEBUG on, a
-development-only secret key). For another environment set:
+默认配置可直接用于本地验收（SQLite 数据库 `db.sqlite3`、开启 DEBUG、仅用于开发的密钥）。部署到其他环境时，请设置：
 
-- `DJANGO_SECRET_KEY` — a long random string
-- `DJANGO_DEBUG=0` — for production
+- `DJANGO_SECRET_KEY`——一段足够长的随机字符串；
+- `DJANGO_DEBUG=0`——用于生产环境。
 
-Static files are served by Django's development server and from
-`blogs/static/blogs/` (`css/style.css`, `css/motion.css`, `js/motion.js`,
-bundled `.woff2` fonts and generated textures). No CDN is required at runtime.
+静态文件由 Django 开发服务器从 `blogs/static/blogs/` 提供，包括 `css/style.css`、`css/motion.css`、`js/motion.js`、随仓库提供的 `.woff2` 字体和生成的纹理。运行时不需要任何 CDN。
 
-## Project layout
+## 项目结构
 
 ```
 Blog/
 ├─ manage.py
 ├─ requirements.txt
-├─ 实验报告_Django个人博客_游鸿华.pdf   # final report (red highlights key implementation only)
-├─ report_overleaf.zip               # Overleaf-ready LaTeX source + figures
+├─ 实验报告_Django个人博客_游鸿华.pdf   # 最终实验报告（红色只标出关键实现）
+├─ report_overleaf.zip               # 可上传 Overleaf 的 LaTeX 源码与图片
 ├─ report/
-│  ├─ main.tex                       # complete XeLaTeX report source
-│  └─ figs/                          # report-sized screenshots
+│  ├─ main.tex                       # 完整的 XeLaTeX 报告源码
+│  └─ figs/                          # 用于报告的截图
 ├─ docs/
-│  ├─ 权限自测与复现说明.md   # Chinese self-test record + demo walkthrough
-│  ├─ verification/           # archived JSON results of the real browser runs
-│  └─ screenshots/            # captures of the working site
-├─ Blog/                      # settings, root URLconf, WSGI/ASGI
+│  ├─ 权限自测与复现说明.md   # 中文自测记录与演示操作说明
+│  ├─ verification/           # 真实浏览器运行的 JSON 测试结果
+│  └─ screenshots/            # 运行中网站的截图
+├─ Blog/                      # 配置、根路由、WSGI/ASGI
 └─ blogs/
-   ├─ models.py               # BlogPost
-   ├─ forms.py                # NewPostForm, EditPostForm, auth forms
-   ├─ views.py                # home, detail, new, edit + ownership check, auth views
+   ├─ models.py               # BlogPost 模型
+   ├─ forms.py                # NewPostForm、EditPostForm、登录注册表单
+   ├─ views.py                # 首页、详情、新建、编辑与所有权检查、认证视图
    ├─ urls.py
    ├─ admin.py
-   ├─ persona.py              # p1nutter's intro / topics shown on the homepage
+   ├─ persona.py              # 首页展示的 p1nutter 介绍与主题标签
    ├─ context_processors.py
    ├─ management/commands/seed_demo.py
    ├─ migrations/0001_initial.py
-   ├─ templates/blogs/        # base, home, post detail/new/edit, login, signup, 403
-   ├─ static/blogs/           # css (style + motion), js/motion.js, fonts, textures, favicon
+   ├─ templates/blogs/        # 基础、首页、文章详情/新建/编辑、登录、注册、403
+   ├─ static/blogs/           # CSS（样式与动效）、motion.js、字体、纹理、favicon
    └─ tests.py
 ```
+
+> 除代码标识符、命令、原始界面文案和文件名外，本仓库的说明文档以中文为主。
